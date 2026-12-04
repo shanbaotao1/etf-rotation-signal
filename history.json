@@ -3044,5 +3044,36 @@
   "close_prices": {
    "159985.XSHE": 2.258
   }
+ },
+ {
+  "date": "2026-12-04",
+  "regime": "sideways",
+  "dyn": 5,
+  "m_eff": 25,
+  "prev": {
+   "159985.XSHE": {
+    "name": "豆粕ETF",
+    "buy_price": 2.29,
+    "shares": 16900,
+    "amount": 38701.0,
+    "score": 0.25168397948294474,
+    "buy_time": "2026-12-03 08:05:51"
+   }
+  },
+  "new": {
+   "512480.XSHG": {
+    "name": "半导体ETF国联安",
+    "buy_price": 0.838,
+    "shares": 44700,
+    "amount": 37458.6,
+    "score": 0.2991048290528559,
+    "buy_time": "2026-12-04 10:58:19"
+   }
+  },
+  "prices": {
+   "512480.XSHG": 0.838,
+   "159985.XSHE": 2.217
+  },
+  "close_prices": {}
  }
 ]
