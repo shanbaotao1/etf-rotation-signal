@@ -3692,16 +3692,64 @@
    "equity_prev": 33340.0,
    "ret": -0.012405518896220658,
    "cumret": -0.341472
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 32299.74,
+   "regime": "weak",
+   "defensive": true,
+   "buy": [
+    {
+     "code": "518880.XSHG",
+     "name": "黄金ETF华安",
+     "shares": 2100,
+     "price": 7.663,
+     "amount": 16109.2
+    },
+    {
+     "code": "511880.XSHG",
+     "name": "银华日利ETF",
+     "shares": 100,
+     "price": 101.048,
+     "amount": 10115.41
+    }
+   ],
+   "sell": [
+    {
+     "code": "561980.XSHG",
+     "name": "半导体设备ETF招商",
+     "shares": 51700,
+     "price": 0.561,
+     "amount": 28973.25
+    }
+   ],
+   "hold": [
+    {
+     "code": "518880.XSHG",
+     "name": "黄金ETF华安",
+     "shares": 2100,
+     "price": 7.663
+    },
+    {
+     "code": "511880.XSHG",
+     "name": "银华日利ETF",
+     "shares": 100,
+     "price": 101.048
+    }
+   ],
+   "equity_prev": 32926.4,
+   "ret": -0.019032144419067976,
+   "cumret": -0.3540052
   }
  ],
  "summary": {
-  "total_ret": -0.341472,
-  "equity": 32926.4,
-  "max_dd": -0.33647084807611927,
-  "sharpe": -4.767190215463843,
-  "win_rate": 0.35789473684210527,
-  "cagr": -0.6822377860756083,
-  "days": 95,
-  "trades": 180
+  "total_ret": -0.3540052,
+  "equity": 32299.74,
+  "max_dd": -0.34909923072179627,
+  "sharpe": -4.93661860255134,
+  "win_rate": 0.3541666666666667,
+  "cagr": -0.6904803794165006,
+  "days": 96,
+  "trades": 183
  }
 }
