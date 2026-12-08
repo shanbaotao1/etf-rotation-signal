@@ -3740,16 +3740,58 @@
    "equity_prev": 32926.4,
    "ret": -0.019032144419067976,
    "cumret": -0.3540052
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 32359.96,
+   "regime": "weak",
+   "defensive": false,
+   "buy": [
+    {
+     "code": "159985.XSHE",
+     "name": "豆粕ETF",
+     "shares": 12900,
+     "price": 2.248,
+     "amount": 29029.65
+    }
+   ],
+   "sell": [
+    {
+     "code": "518880.XSHG",
+     "name": "黄金ETF华安",
+     "shares": 2100,
+     "price": 7.72,
+     "amount": 16194.98
+    },
+    {
+     "code": "511880.XSHG",
+     "name": "银华日利ETF",
+     "shares": 100,
+     "price": 101.034,
+     "amount": 10092.79
+    }
+   ],
+   "hold": [
+    {
+     "code": "159985.XSHE",
+     "name": "豆粕ETF",
+     "shares": 12900,
+     "price": 2.248
+    }
+   ],
+   "equity_prev": 32299.74,
+   "ret": 0.0018644112924748324,
+   "cumret": -0.3528008
   }
  ],
  "summary": {
-  "total_ret": -0.3540052,
-  "equity": 32299.74,
+  "total_ret": -0.3528008,
+  "equity": 32359.96,
   "max_dd": -0.34909923072179627,
-  "sharpe": -4.93661860255134,
-  "win_rate": 0.3541666666666667,
-  "cagr": -0.6904803794165006,
-  "days": 96,
-  "trades": 183
+  "sharpe": -4.884711349408035,
+  "win_rate": 0.36082474226804123,
+  "cagr": -0.6862664095590967,
+  "days": 97,
+  "trades": 186
  }
 }
