@@ -3169,5 +3169,35 @@
    "159985.XSHE": 2.23
   },
   "close_prices": {}
+ },
+ {
+  "date": "2026-12-11",
+  "regime": "sideways",
+  "dyn": 5,
+  "m_eff": 25,
+  "prev": {
+   "159985.XSHE": {
+    "name": "豆粕ETF",
+    "buy_price": 2.23,
+    "shares": 15900,
+    "amount": 35457.0,
+    "score": 0.5119686538721657,
+    "buy_time": "2026-12-09 22:29:47"
+   }
+  },
+  "new": {
+   "159985.XSHE": {
+    "name": "豆粕ETF",
+    "buy_price": 2.254,
+    "shares": 15900,
+    "amount": 35838.6,
+    "score": 0.6049786706399669,
+    "buy_time": "2026-12-11 00:35:16"
+   }
+  },
+  "prices": {
+   "159985.XSHE": 2.254
+  },
+  "close_prices": {}
  }
 ]
