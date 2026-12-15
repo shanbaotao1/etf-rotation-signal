@@ -4457,5 +4457,52 @@
   "close_prices": {
    "511090.XSHG": 124.417
   }
+ },
+ {
+  "date": "2026-12-16",
+  "regime": "sideways",
+  "dyn": 5,
+  "m_eff": 25,
+  "prev": {
+   "159928.XSHE": {
+    "name": "消费ETF",
+    "buy_price": 0.75,
+    "shares": 37500,
+    "amount": 28125.0,
+    "score": 0.858951848818592,
+    "buy_time": "2026-12-15 01:06:03"
+   },
+   "511090.XSHG": {
+    "name": "30年国债ETF鹏扬",
+    "buy_price": 124.425,
+    "shares": 0,
+    "amount": 0.0,
+    "score": 0.2617420640260071,
+    "buy_time": "2026-12-15 01:06:03"
+   }
+  },
+  "new": {
+   "159928.XSHE": {
+    "name": "消费ETF",
+    "buy_price": 0.744,
+    "shares": 36000,
+    "amount": 26784.0,
+    "score": 0.9360370682870428,
+    "buy_time": "2026-12-16 05:26:25"
+   },
+   "511090.XSHG": {
+    "name": "30年国债ETF鹏扬",
+    "buy_price": 124.69,
+    "shares": 0,
+    "amount": 0.0,
+    "score": 0.3380190231512148,
+    "buy_time": "2026-12-16 05:26:25"
+   }
+  },
+  "prices": {
+   "511090.XSHG": 124.69,
+   "159928.XSHE": 0.744
+  },
+  "close_prices": {}
  }
 ]
