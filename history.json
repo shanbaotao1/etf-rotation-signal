@@ -3296,6 +3296,8 @@
   "prices": {
    "159928.XSHE": 0.744
   },
-  "close_prices": {}
+  "close_prices": {
+   "159928.XSHE": 0.733
+  }
  }
 ]
