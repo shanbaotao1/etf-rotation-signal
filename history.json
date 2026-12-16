@@ -3270,20 +3270,10 @@
  },
  {
   "date": "2026-12-16",
-  "regime": "sideways",
-  "dyn": 5,
+  "regime": "bull",
+  "dyn": 7,
   "m_eff": 25,
   "prev": {
-   "159928.XSHE": {
-    "name": "消费ETF",
-    "buy_price": 0.75,
-    "shares": 47000,
-    "amount": 35250.0,
-    "score": 0.858951848818592,
-    "buy_time": "2026-12-15 01:01:53"
-   }
-  },
-  "new": {
    "159928.XSHE": {
     "name": "消费ETF",
     "buy_price": 0.744,
@@ -3293,8 +3283,18 @@
     "buy_time": "2026-12-16 05:23:06"
    }
   },
+  "new": {
+   "159928.XSHE": {
+    "name": "消费ETF",
+    "buy_price": 0.73,
+    "shares": 47000,
+    "amount": 34310.0,
+    "score": 0.6802634173137245,
+    "buy_time": "2026-12-16 21:17:54"
+   }
+  },
   "prices": {
-   "159928.XSHE": 0.744
+   "159928.XSHE": 0.73
   },
   "close_prices": {
    "159928.XSHE": 0.733
