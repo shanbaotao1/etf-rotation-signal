@@ -32,7 +32,7 @@
 
 - 网址：`https://shanbaotao1.github.io/etf-rotation-signal/score_curve.html`（三策略对比页顶部也有入口）。
 - 内容：最近 30 个交易日，主池 5 只（非熊）/ 避险篮 6 只（熊市）每日动量得分曲线 + 每日榜首得分 vs 0.30 下限闸。
-- 更新：GitHub Actions `score_curve.yml` 每个交易日 **15:25（北京时间）** 运行 `score_curve_cloud.py`，
-  用腾讯前复权日线按定版口径（判市 MA60 / 动态窗口 23·25 / 权重 1→3 / cap 5·3）补算当日得分，
+- 更新：随主工作流 `daily_signal.yml` 的「收盘结算（15:10）」一起，由 `score_curve_cloud.py`
+  以腾讯前复权日线按定版口径（判市 MA60 / 动态窗口 23·25 / 权重 1→3 / cap 5·3）补算当日得分，
   写入 `score_history.jsonl`（滚动 30 天）、重画 `score_curve.html` 并提交。数据用当日收盘价，
-  与极空间 14:50 实时价口径同式（差异 ≤0.001 级）。可手动 Run workflow 补跑（同日重跑只替换当日记录）。
+  与极空间 14:50 实时价口径同式（差异 ≤0.001 级）。可手动 Run workflow（勾选「收盘结算」）补跑，同日重跑幂等、漏跑次日自动补齐。

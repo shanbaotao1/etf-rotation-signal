@@ -403,9 +403,15 @@ def main():
     if not todo:
         log('无新交易日（状态已到 %s）→ 仅重画页面' % D_last)
     prev_day = st_date
+    if st_date == D_last and isinstance(st.get('prev'), dict) and len(todo) == 1 and todo[0] == D_last:
+        prev_day = str(st['prev'].get('date') or st_date)
     for day in todo:
         before = {'win': cur['win'], 'hi': cur['hi'], 'lo': cur['lo']}
         rec, med = score_day(book, day, cur)
+        old = hist.get(day)
+        if old and all(old.get(k) == rec.get(k) for k in
+                       ('regime', 'window', 'cap', 'eligible', 'scores')):
+            rec = old          # 同日重跑结果一致 → 保留原记录（含 at），避免无意义提交
         log('  %s  %-7s cap=%d 窗口=%d天 (R²中位 %.3f)  合格 %d 只  %s'
             % (day, rec['regime'], rec['cap'], rec['window'], med,
                len(rec['eligible']),
