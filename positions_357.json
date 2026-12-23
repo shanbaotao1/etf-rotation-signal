@@ -1,18 +1,18 @@
 {
-    "159667.XSHE": {
-        "name": "\u5de5\u4e1a\u6bcd\u673a",
-        "buy_price": 0.492,
-        "shares": 36200,
-        "amount": 17810.4,
-        "score": 0.5492502426460178,
-        "buy_time": "2026-12-22 16:43:06"
+    "511090.XSHG": {
+        "name": "30\u5e74\u56fd\u503aETF\u9e4f\u626c",
+        "buy_price": 124.767,
+        "shares": 200,
+        "amount": 24953.399999999998,
+        "score": 0.3612848712721581,
+        "buy_time": "2026-12-23 16:35:43"
     },
-    "516510.XSHG": {
-        "name": "\u4e91\u8ba1\u7b97ETF\u6613\u65b9\u8fbe",
-        "buy_price": 1.408,
-        "shares": 11300,
-        "amount": 15910.4,
-        "score": 0.49101878131781274,
-        "buy_time": "2026-12-22 16:43:06"
+    "513100.XSHG": {
+        "name": "\u7eb3\u6307ETF\u56fd\u6cf0",
+        "buy_price": 2.21,
+        "shares": 3200,
+        "amount": 7072.0,
+        "score": 0.10178194246941592,
+        "buy_time": "2026-12-23 16:35:43"
     }
 }
