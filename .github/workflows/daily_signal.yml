@@ -73,6 +73,12 @@ jobs:
         continue-on-error: true
         run: python score_curve_cloud.py
 
+      - name: 行业池得分曲线（17 只行业主题 ETF，补算当日并重画 sector_score.html）
+        # 仅 15:10 定时 或 手动勾选「收盘结算」时跑；结果写入 sector_score_history.jsonl（滚动250日）
+        if: ${{ github.event.schedule == '10 7 * * 1-5' || github.event.inputs.settle == 'true' }}
+        continue-on-error: true
+        run: python sector_score_cloud.py
+
       - name: 生成三策略对比页
         run: python build_compare_page.py
 
@@ -85,7 +91,8 @@ jobs:
                    positions_wufu.json history_wufu.json stats_wufu.json \
                    SIGNAL_357.md kline_cache_357.json dyn_window_state_357.json \
                    positions_357.json history_357.json stats_357.json \
-                   score_curve.html score_history.jsonl score_window_state.json; do
+                   score_curve.html score_history.jsonl score_window_state.json \
+                   sector_score.html sector_score_history.jsonl sector_score_state.json; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then
@@ -116,7 +123,8 @@ jobs:
              ../stats.json ../history.json ../positions_v1.json ../kline_cache.json ../dyn_window_state.json \
              ../stats_wufu.json ../history_wufu.json ../positions_wufu.json \
              ../SIGNAL_357.md ../stats_357.json ../history_357.json ../positions_357.json ../kline_cache_357.json ../dyn_window_state_357.json \
-             ../score_curve.html ../score_history.jsonl ../score_window_state.json . 2>/dev/null
+             ../score_curve.html ../score_history.jsonl ../score_window_state.json \
+             ../sector_score.html ../sector_score_history.jsonl ../sector_score_state.json . 2>/dev/null
           git add -A
           if git commit -q -m "mirror: $(date -u +%F)"; then
             git push -q -f origin master && echo "Gitee 镜像成功" || echo "Gitee 推送失败(忽略)"

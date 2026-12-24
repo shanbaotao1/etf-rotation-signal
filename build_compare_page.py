@@ -182,6 +182,7 @@ def build_html(v1_stats, wf_stats, s357_stats, bj_str):
 <h1>📈 三策略实盘对比 · 1_357ETF vs 2_轮动V1 vs 3_五福</h1>
 <div class="sub">更新于 {bj_str} ｜ 2_轮动V1/3_五福自 2026-07-23 起、1_357ETF 自 2026-07-26 起、初始资金 ¥50,000、成本统一（佣金万0.5无最低 + 单边0.1%滑点）｜ 基准：{BENCHMARK_NAME}</div>
 <div class="sub"><a href="score_curve.html" style="color:#2563eb;text-decoration:none;font-weight:600">📈 每日动量得分曲线（近30个交易日）→</a></div>
+<div class="sub"><a href="sector_score.html" style="color:#2563eb;text-decoration:none;font-weight:600">🏭 国内行业 ETF 动量得分曲线（17 只 · 近一年）→</a></div>
 
 <div class="card">
   <h3>📊 收益对照表（含成本，基准 {BENCHMARK_NAME}）</h3>
