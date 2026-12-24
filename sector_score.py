@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""sector_score.py —— 把 17 只国内行业主题 ETF 的每日动量得分画成单文件 HTML。
+"""sector_score.py —— 把轮动V1 定稿 29 只 ETF 的每日动量得分画成单文件 HTML。
 
 数据来源：同目录 sector_score_history.jsonl（每行一天，由 sector_score_cloud.py 每交易日
           收盘后补算追加并裁剪）；页面默认画最近 60 个交易日，可切 30 / 120 / 250 日。
@@ -27,8 +27,15 @@ HISTORY = os.path.join(HERE, 'sector_score_history.jsonl')
 OUT_HTML = os.path.join(HERE, 'sector_score.html')
 KEEP_DAYS = 250   # 最多保留/展示最近 250 个交易日（约一年）
 
-# code, 全称, 简称, 颜色
+# code, 全称, 简称, 颜色（顺序 = 轮动V1 原始 29 只固定池）
 CODES = [
+    ('sh513100', '纳指ETF国泰', '纳指', '#1d4ed8'),
+    ('sh513520', '日经ETF华夏', '日经', '#e11d48'),
+    ('sh513030', '德国ETF华安', '德国', '#64748b'),
+    ('sh513130', '恒生科技ETF华泰柏瑞', '恒生科技', '#c026d3'),
+    ('sh510180', '上证180ETF华安', '上证180', '#0f766e'),
+    ('sz159915', '创业板ETF易方达', '创业板', '#f43f5e'),
+    ('sh510500', '中证500ETF南方', '中证500', '#6366f1'),
     ('sh588120', '科创100ETF国泰', '科创100', '#2563eb'),
     ('sh515070', '人工智能ETF华夏', '人工智能', '#dc2626'),
     ('sh512480', '半导体ETF国联安', '半导体', '#d97706'),
@@ -46,6 +53,11 @@ CODES = [
     ('sz159928', '消费ETF汇添富', '消费', '#0284c7'),
     ('sz159865', '养殖ETF国泰', '养殖', '#475569'),
     ('sh512000', '券商ETF华宝', '券商', '#b45309'),
+    ('sh511090', '30年国债ETF鹏扬', '30年国债', '#84cc16'),
+    ('sh511260', '十年国债ETF国泰', '10年国债', '#14b8a6'),
+    ('sh518880', '黄金ETF华安', '黄金', '#f59e0b'),
+    ('sh563020', '红利低波ETF易方达', '红利低波', '#8b5cf6'),
+    ('sh520810', '港股通红利ETF', '港股红利', '#ec4899'),
 ]
 CODE_SET = set(c[0] for c in CODES)
 
@@ -108,7 +120,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>国内行业ETF · 动量得分曲线</title>
+<title>轮动V1 · 29 只 ETF 动量得分曲线</title>
 <style>
   :root{
     --bg:#f5f6f8; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
@@ -225,7 +237,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
 <div class="wrap">
   <header>
     <div>
-      <h1>国内行业 ETF 动量得分曲线<span class="tag">17 只行业主题 · 轮动V1 打分口径</span></h1>
+      <h1>轮动V1 · 29 只 ETF 动量得分曲线<span class="tag">29 只定稿池 · 17 行业 + 4 跨境 + 3 宽基 + 2 国债 + 黄金 + 2 红利</span></h1>
       <p class="sub" id="subtitle"></p>
     </div>
     <div class="meta" id="meta"></div>
@@ -273,7 +285,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
       </div>
     </section>
     <section class="panel">
-      <div class="ptitle">趋势广度：正分只数（17 只中）
+      <div class="ptitle">趋势广度：正分只数（29 只中）
         <span class="lgd"><i style="background:#dc2626"></i>得分 &gt; 0</span>
         <span class="lgd"><i style="background:#d97706"></i>得分 ≥ 1</span>
         <span class="hint" id="brHint"></span>
@@ -456,7 +468,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
     tip.style.top = top + 'px';
   }
 
-  // ---------- 主图（17 条得分曲线）----------
+  // ---------- 主图（29 条得分曲线）----------
   var cv = $('cv'), tip = $('tip'), mainBox = $('mainBox');
   var mainGeom = null;
 
@@ -711,7 +723,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
     var plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
     var n = Math.max(1, i1 - i0);
     function X(i){ return pad.l + ((i - i0) + 0.5) / n * plotW; }
-    var yMax = Math.max(17, 1);
+    var yMax = Math.max(CODES.length, 1);
     function Y(v){ return pad.t + (1 - v / yMax) * plotH; }
     geomB = {i0: i0, i1: i1, pad: pad, plotW: plotW, plotH: plotH, n: n};
     g.clearRect(0, 0, w, h);
@@ -731,7 +743,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
     // 网格
     g.font = '10.5px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     g.textAlign = 'right'; g.textBaseline = 'middle';
-    var yt = [0, 5, 10, 17];
+    var yt = [0, Math.round(yMax / 3), Math.round(yMax * 2 / 3), yMax];
     for(var ti=0; ti<yt.length; ti++){
       var y = Y(yt[ti]);
       g.strokeStyle = yt[ti] === 0 ? '#cbd5e1' : '#eef1f5'; g.lineWidth = 1;
@@ -1064,15 +1076,15 @@ HTML_TMPL = r'''<!DOCTYPE html>
   // ---------- 头部 / 底部 ----------
   function renderHeadFoot(){
     var m = D.meta;
-    $('subtitle').innerHTML = '共 ' + N + ' 个交易日（' + m.start + ' ~ ' + m.end + '）· 17 只国内行业主题 ETF · 每交易日收盘后自动补算 · 打分口径同轮动V1';
+    $('subtitle').innerHTML = '共 ' + N + ' 个交易日（' + m.start + ' ~ ' + m.end + '）· 轮动V1 定稿池 29 只 ETF（17 行业 + 跨境 / 宽基 / 债 / 金 / 红利）· 每交易日收盘后自动补算 · 打分口径同轮动V1';
     $('meta').innerHTML = '生成时间 ' + m.generated + '<br>来源 sector_score_history.jsonl · sector_score_cloud.py<br>' +
       '<a href="./index.html">← 三策略对比</a> · <a href="./score_curve.html">轮动V1 得分曲线 →</a>';
     $('foot').innerHTML =
       '<b>口径说明</b><br>' +
       '· <b>动量得分</b> = 加权对数回归年化收益 × R²：取 T-1 及之前最近 23 或 25 个交易日收盘 + T 日收盘共 24/26 个点，权重从 1 线性递增到 3（越近权重越大），斜率年化后乘拟合优度 R²；得分越高趋势越强，负分代表下跌趋势。<br>' +
-      '· <b>动态窗口</b>：17 只（当日有数据的）以 25 日口径算 R² 取中位数，> 0.65 连续 2 日 → 切 23 日短窗，否则 25 日；连续 2 日满足才切换（带迟滞）。<br>' +
-      '· <b>市场状态</b>：沪深300ETF 510300 / 创业板ETF 159915 / 中证500ETF 510500 三只宽基，用 T-1 收盘与 60 日均线比较，2 只及以上跌破 → 熊市（图上浅红底色）。熊市只作情绪参考，本页始终展示全部 17 只得分，不切池。<br>' +
-      '· <b>V1 标签</b>：按轮动V1 候选资格（0 &lt; 得分 &lt; 上限 5/熊市 3、R² &gt; 0、近 3 日无单日跌超 5%）——只用于观察「如果按轮动V1 的闸门，哪些行业当前合格」，本页不产生买卖信号也不含费用。<br>' +
+      '· <b>动态窗口</b>：29 只（当日有数据的）以 25 日口径算 R² 取中位数，> 0.65 连续 2 日 → 切 23 日短窗，否则 25 日；连续 2 日满足才切换（带迟滞）。<br>' +
+      '· <b>市场状态</b>：沪深300ETF 510300 / 创业板ETF 159915 / 中证500ETF 510500 三只宽基，用 T-1 收盘与 60 日均线比较，2 只及以上跌破 → 熊市（图上浅红底色）。熊市只作情绪参考，本页始终展示全部 29 只得分，不切池。<br>' +
+      '· <b>V1 标签</b>：按轮动V1 候选资格（0 &lt; 得分 &lt; 上限 5/熊市 3、R² &gt; 0、近 3 日无单日跌超 5%）——只用于观察「如果按轮动V1 的闸门，哪些当前合格」，本页不套用熊市避险池限制、不产生买卖信号也不含费用。<br>' +
       '· <b>数据</b>：腾讯前复权日线为主（与回测矩阵同源），东财 / 新浪 / baostock 兜底；每个交易日 15:10 结算任务后由 GitHub Actions 自动追加，同日重跑幂等、漏跑次日补齐；页面保留最近 250 个交易日，默认画 60 日。<br>' +
       '<div class="risk">⚠️ 本页仅为历史与每日动量统计观察，不构成任何投资建议。行业主题 ETF 波动大、轮动快，得分高低不代表未来收益。</div>';
   }

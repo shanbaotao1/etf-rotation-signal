@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""sector_score_cloud.py —— 国内行业主题 17 只 ETF「每日动量得分」补算器。
+"""sector_score_cloud.py —— 轮动V1 定稿 29 只 ETF「每日动量得分」补算器。
 
 每个交易日收盘后（GitHub Actions daily_signal.yml 的 15:10 结算步骤）运行：
-  1) 取 17 只行业 ETF + 3 只判市宽基（沪深300 / 创业板 / 中证500）日收盘：
-     腾讯前复权（主源，与回测矩阵同源）→ 东财 → 新浪 → baostock（可选兜底）；
+  1) 取 29 只定稿池 ETF + 3 只判市宽基（510300 / 159915 / 510500）日收盘
+     （29 只含 17 行业主题 + 4 跨境 + 3 宽基 + 2 国债 + 1 黄金 + 2 红利低波）：
+     腾讯前复权（主源，与回测矩阵同源）→ 东财前复权 → baostock 前复权兜底
+     （新浪为不复权数据，仅保留手工 SECTOR_SOURCE=sina 调试，不进入自动兜底链）；
   2) 按轮动V1 定稿口径逐日补算：
        · 得分 = 加权对数回归年化收益 × R²（权重 linspace(1,3)，窗口动态 23/25 日）
-       · 动态窗口：当日之前 17 只的 25 日 R² 中位数 > 0.65 连续 2 日 → 23 日，否则 25 日
+       · 动态窗口：29 只池当日之前 25 日 R² 中位数 > 0.65 连续 2 日 → 23 日，否则 25 日
        · 市场状态：510300 / 159915 / 510500 用 T-1 收盘与 60 日均线比较，2 只及以上跌破 → 熊
        · V1 候选资格：0 < 得分 < 上限（非熊 5 / 熊 3），R² > 0，近 3 日无单日跌超 5%
+         （本页 29 只全部展示，不执行熊市切避险池，仅按分数/趋势/大跌过滤打标签）
   3) 追加进 sector_score_history.jsonl（滚动保留最近 250 个交易日；同日重跑幂等）；
   4) 调 sector_score.py 重画 sector_score.html。
 
-与 score_curve_cloud.py 同一套公式与状态机，仅标的池不同（17 只行业主题，不按熊市切池）。
+与 score_curve_cloud.py 同一套公式与状态机，仅标的池不同（29 只定稿池，不按熊市切池）。
 
 环境变量：
   SECTOR_DATA_DIR      数据目录（默认脚本所在目录）
@@ -39,8 +42,15 @@ OUT_HTML = os.path.join(DATA_DIR, 'sector_score.html')
 KLINE_LIMIT = int(os.environ.get('SECTOR_KLINE_LIMIT') or 420)
 SOURCE_PREF = (os.environ.get('SECTOR_SOURCE') or '').strip().lower()
 
-# ---- 17 只国内行业主题 ETF（顺序 = 展示顺序；不含宽基/跨境/债券/商品以外）----
+# ---- 29 只定稿池 ETF（顺序 = 轮动V1 原始固定池顺序；17 行业主题 + 4 跨境 + 3 宽基 + 2 国债 + 1 黄金 + 2 红利）----
 SECTOR_CODES = [
+    ('sh513100', '纳指ETF国泰', '纳指', '#1d4ed8'),
+    ('sh513520', '日经ETF华夏', '日经', '#e11d48'),
+    ('sh513030', '德国ETF华安', '德国', '#64748b'),
+    ('sh513130', '恒生科技ETF华泰柏瑞', '恒生科技', '#c026d3'),
+    ('sh510180', '上证180ETF华安', '上证180', '#0f766e'),
+    ('sz159915', '创业板ETF易方达', '创业板', '#f43f5e'),
+    ('sh510500', '中证500ETF南方', '中证500', '#6366f1'),
     ('sh588120', '科创100ETF国泰', '科创100', '#2563eb'),
     ('sh515070', '人工智能ETF华夏', '人工智能', '#dc2626'),
     ('sh512480', '半导体ETF国联安', '半导体', '#d97706'),
@@ -58,10 +68,15 @@ SECTOR_CODES = [
     ('sz159928', '消费ETF汇添富', '消费', '#0284c7'),
     ('sz159865', '养殖ETF国泰', '养殖', '#475569'),
     ('sh512000', '券商ETF华宝', '券商', '#b45309'),
+    ('sh511090', '30年国债ETF鹏扬', '30年国债', '#84cc16'),
+    ('sh511260', '十年国债ETF国泰', '10年国债', '#14b8a6'),
+    ('sh518880', '黄金ETF华安', '黄金', '#f59e0b'),
+    ('sh563020', '红利低波ETF易方达', '红利低波', '#8b5cf6'),
+    ('sh520810', '港股通红利ETF', '港股红利', '#ec4899'),
 ]
 POOL = [c[0] for c in SECTOR_CODES]
 PROXIES = ['sh510300', 'sz159915', 'sh510500']
-ALL_CODES = POOL + PROXIES
+ALL_CODES = list(dict.fromkeys(POOL + PROXIES))   # 159915 / 510500 同时在池与判市中，去重
 
 # ---- 定版口径常量（与 online_etf_rotation.py / score_curve_cloud.py 一致，勿改）----
 MOMENTUM_DAYS = 25
@@ -208,9 +223,11 @@ def fetch_bs(code, limit=KLINE_LIMIT):
 
 def fetch_code(code):
     """按 腾讯 → 东财 → 新浪 → baostock 依次尝试，返回 (series_dict, source_tag)。"""
-    chain = (('tx', fetch_tx), ('em', fetch_em), ('sina', fetch_sina), ('bs', fetch_bs))
+    # 自动兜底只走复权源：腾讯/东财失败时用 baostock 前复权，避免新浪不复权在分红日造成假跳空
+    chain = (('tx', fetch_tx), ('em', fetch_em), ('bs', fetch_bs))
     if SOURCE_PREF:
-        chain = tuple(x for x in chain if x[0] == SOURCE_PREF)
+        chain = tuple(x for x in (('tx', fetch_tx), ('em', fetch_em),
+                                  ('sina', fetch_sina), ('bs', fetch_bs)) if x[0] == SOURCE_PREF)
         if not chain:
             raise SystemExit('未知 SECTOR_SOURCE=%s（可选 tx/em/sina/bs）' % SOURCE_PREF)
     for tag, fn in chain:
@@ -265,7 +282,7 @@ def recent_drop(closes, days=3, thr=0.95):
 
 
 class Book(object):
-    """20 只标的的日期对齐收盘序列。"""
+    """30 只标的（29 只定稿池 + 判市 510300）的日期对齐收盘序列。"""
 
     def __init__(self, raw, min_codes=6):
         self.dates = {}
