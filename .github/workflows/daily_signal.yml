@@ -73,7 +73,7 @@ jobs:
         continue-on-error: true
         run: python score_curve_cloud.py
 
-      - name: 轮动V1 定稿池得分曲线（29 只 ETF，补算当日并重画 sector_score.html）
+      - name: 轮动V1 定稿池 + 机器人观察得分曲线（30 只 ETF，补算当日并重画 sector_score.html）
         # 仅 15:10 定时 或 手动勾选「收盘结算」时跑；结果写入 sector_score_history.jsonl（滚动250日）
         if: ${{ github.event.schedule == '10 7 * * 1-5' || github.event.inputs.settle == 'true' }}
         continue-on-error: true

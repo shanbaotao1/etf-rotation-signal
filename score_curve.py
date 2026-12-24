@@ -721,7 +721,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
     document.getElementById('meta').innerHTML =
       '数据区间 ' + meta.start + ' ~ ' + meta.end + '（' + meta.days + ' 个交易日）<br>' +
       '生成时间 ' + meta.generated + '<br>来源 score_history.jsonl · score_curve_cloud.py' +
-      '<br><a href="./index.html" style="color:#2563eb;text-decoration:none;font-weight:600">← 三策略对比</a> · <a href="./sector_score.html" style="color:#2563eb;text-decoration:none;font-weight:600">定稿池 29 只得分 →</a>';
+      '<br><a href="./index.html" style="color:#2563eb;text-decoration:none;font-weight:600">← 三策略对比</a> · <a href="./sector_score.html" style="color:#2563eb;text-decoration:none;font-weight:600">定稿池 29 只 + 机器人得分 →</a>';
     document.getElementById('foot').innerHTML =
       '<b>怎么读：</b>得分 &gt; 0 才可能入选；当日得分 ≥ 上限（非熊 5 / 熊 3）视为过热被剔；' +
       '榜首得分 &lt; 0.30 触发下限闸 → 兜底十年国债 511260；无任何合格候选 → 无信号切防御 ETF。' +

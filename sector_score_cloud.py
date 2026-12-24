@@ -3,7 +3,7 @@
 """sector_score_cloud.py —— 轮动V1 定稿 29 只 ETF「每日动量得分」补算器。
 
 每个交易日收盘后（GitHub Actions daily_signal.yml 的 15:10 结算步骤）运行：
-  1) 取 29 只定稿池 ETF + 3 只判市宽基（510300 / 159915 / 510500）日收盘
+  1) 取轮动V1 定稿 29 只池 + 1 只观察标的（562500 机器人ETF）+ 3 只判市宽基（510300 / 159915 / 510500）日收盘
      （29 只含 17 行业主题 + 4 跨境 + 3 宽基 + 2 国债 + 1 黄金 + 2 红利低波）：
      腾讯前复权（主源，与回测矩阵同源）→ 东财前复权 → baostock 前复权兜底
      （新浪为不复权数据，仅保留手工 SECTOR_SOURCE=sina 调试，不进入自动兜底链）；
@@ -12,11 +12,12 @@
        · 动态窗口：29 只池当日之前 25 日 R² 中位数 > 0.65 连续 2 日 → 23 日，否则 25 日
        · 市场状态：510300 / 159915 / 510500 用 T-1 收盘与 60 日均线比较，2 只及以上跌破 → 熊
        · V1 候选资格：0 < 得分 < 上限（非熊 5 / 熊 3），R² > 0，近 3 日无单日跌超 5%
-         （本页 29 只全部展示，不执行熊市切避险池，仅按分数/趋势/大跌过滤打标签）
+         （仅 29 只定稿池参与；页面 29 只全部展示，不执行熊市切避险池；机器人 ETF 为池外观察标的，
+          只按同一窗口计分展示，不进 R² 中位数、不计入 V1 合格）
   3) 追加进 sector_score_history.jsonl（滚动保留最近 250 个交易日；同日重跑幂等）；
   4) 调 sector_score.py 重画 sector_score.html。
 
-与 score_curve_cloud.py 同一套公式与状态机，仅标的池不同（29 只定稿池，不按熊市切池）。
+与 score_curve_cloud.py 同一套公式与状态机，仅标的池不同（29 只定稿池 + 机器人观察，不按熊市切池）。
 
 环境变量：
   SECTOR_DATA_DIR      数据目录（默认脚本所在目录）
@@ -42,8 +43,8 @@ OUT_HTML = os.path.join(DATA_DIR, 'sector_score.html')
 KLINE_LIMIT = int(os.environ.get('SECTOR_KLINE_LIMIT') or 420)
 SOURCE_PREF = (os.environ.get('SECTOR_SOURCE') or '').strip().lower()
 
-# ---- 29 只定稿池 ETF（顺序 = 轮动V1 原始固定池顺序；17 行业主题 + 4 跨境 + 3 宽基 + 2 国债 + 1 黄金 + 2 红利）----
-SECTOR_CODES = [
+# ---- 轮动V1 定稿 29 只池（顺序 = 原始固定池；17 行业主题 + 4 跨境 + 3 宽基 + 2 国债 + 1 黄金 + 2 红利）----
+V1_POOL_CODES = [
     ('sh513100', '纳指ETF国泰', '纳指', '#1d4ed8'),
     ('sh513520', '日经ETF华夏', '日经', '#e11d48'),
     ('sh513030', '德国ETF华安', '德国', '#64748b'),
@@ -74,9 +75,17 @@ SECTOR_CODES = [
     ('sh563020', '红利低波ETF易方达', '红利低波', '#8b5cf6'),
     ('sh520810', '港股通红利ETF', '港股红利', '#ec4899'),
 ]
-POOL = [c[0] for c in SECTOR_CODES]
+# ---- 池外观察标的：只按当日同一窗口计分并展示，不参与动态窗口 R² 中位数 / V1 合格统计 ----
+WATCH_CODES = [
+    ('sh562500', '机器人ETF华夏', '机器人', '#0ea5e9'),
+]
+SECTOR_CODES = V1_POOL_CODES + WATCH_CODES    # 页面展示 30 只
+POOL = [c[0] for c in V1_POOL_CODES]          # V1 定稿 29 只（窗口中位 / 合格统计只用它）
+POOL_SET = set(POOL)
+WATCH = [c[0] for c in WATCH_CODES]
+ALL_SCORED = [c[0] for c in SECTOR_CODES]     # 逐日打分的 30 只（29 池 + 1 观察）
 PROXIES = ['sh510300', 'sz159915', 'sh510500']
-ALL_CODES = list(dict.fromkeys(POOL + PROXIES))   # 159915 / 510500 同时在池与判市中，去重
+ALL_CODES = list(dict.fromkeys(ALL_SCORED + PROXIES))   # 159915 / 510500 同时在池与判市中，去重
 
 # ---- 定版口径常量（与 online_etf_rotation.py / score_curve_cloud.py 一致，勿改）----
 MOMENTUM_DAYS = 25
@@ -282,7 +291,7 @@ def recent_drop(closes, days=3, thr=0.95):
 
 
 class Book(object):
-    """30 只标的（29 只定稿池 + 判市 510300）的日期对齐收盘序列。"""
+    """31 只标的（29 只定稿池 + 1 只观察 + 判市 510300）的日期对齐收盘序列。"""
 
     def __init__(self, raw, min_codes=6):
         self.dates = {}
@@ -361,7 +370,7 @@ def score_day(book, day, st):
     m_eff, med = next_window(book, day, st)
     scores = {}
     elig = []
-    for c in POOL:
+    for c in ALL_SCORED:
         cl = book.before(c, day)
         px = book.at(c, day)
         if px is None or px <= 0 or len(cl) < m_eff:
@@ -372,7 +381,7 @@ def score_day(book, day, st):
             scores[c] = None
             continue
         scores[c] = round(float(sc), 4)
-        if (sc != 0 and r2 > 0 and not recent_drop(cl, 3, 0.95)
+        if (c in POOL_SET and sc != 0 and r2 > 0 and not recent_drop(cl, 3, 0.95)
                 and MIN_SCORE < sc < cap):
             elig.append((float(sc), c))
     elig.sort(reverse=True)
