@@ -4091,16 +4091,57 @@
    "equity_prev": 31753.68,
    "ret": -0.49619729114861644,
    "cumret": -0.6800482
+  },
+  {
+   "date": "2026-12-24",
+   "equity": 31888.01,
+   "regime": "weak",
+   "defensive": false,
+   "buy": [
+    {
+     "code": "510880.XSHG",
+     "name": "红利ETF华泰柏瑞",
+     "shares": 100,
+     "price": 3.458,
+     "amount": 346.16
+    }
+   ],
+   "sell": [
+    {
+     "code": "513290.XSHG",
+     "name": "纳指生物科技ETF汇添富",
+     "shares": 100,
+     "price": 2.05,
+     "amount": 204.78
+    }
+   ],
+   "hold": [
+    {
+     "code": "513290.XSHG",
+     "name": "纳指生物科技ETF汇添富",
+     "shares": 7700,
+     "price": 2.05
+    },
+    {
+     "code": "510880.XSHG",
+     "name": "红利ETF华泰柏瑞",
+     "shares": 4600,
+     "price": 3.458
+    }
+   ],
+   "equity_prev": 15997.59,
+   "ret": 0.9933008659429325,
+   "cumret": -0.3622398
   }
  ],
  "summary": {
-  "total_ret": -0.6800482,
-  "equity": 15997.59,
+  "total_ret": -0.3622398,
+  "equity": 31888.01,
   "max_dd": -0.6776183449898576,
-  "sharpe": -2.830749538047866,
-  "win_rate": 0.3584905660377358,
-  "cagr": -0.935203472221311,
-  "days": 106,
-  "trades": 200
+  "sharpe": 0.07515350197538681,
+  "win_rate": 0.3644859813084112,
+  "cagr": -0.65803107797818,
+  "days": 107,
+  "trades": 202
  }
 }
