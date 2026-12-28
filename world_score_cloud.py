@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""world_score_cloud.py —— 「世界国家/地区」13 只 ETF 每日动量得分补算器。
+"""world_score_cloud.py —— 「世界国家/地区」10 只 ETF 每日动量得分补算器。
 
 每个交易日收盘后（GitHub Actions daily_signal.yml 的 15:10 结算步骤）运行：
   1) 取轮动V1 定稿 29 只池 + 1 只观察标的（562500 机器人ETF）+ 3 只判市宽基（510300 / 159915 / 510500）日收盘
@@ -43,14 +43,11 @@ OUT_HTML = os.path.join(DATA_DIR, 'world_score.html')
 KLINE_LIMIT = int(os.environ.get('SECTOR_KLINE_LIMIT') or 420)
 SOURCE_PREF = (os.environ.get('SECTOR_SOURCE') or '').strip().lower()
 
-# ---- 世界国家/地区池（A 股场内可买，13 只；每地区/指数一只代表）----
+# ---- 世界国家/地区池（A 股场内可买，10 只；纳指/日经/德国已在主策略得分页，不重复）----
 WORLD_CODES = [
-    ('sh513100', '纳指ETF国泰', '纳指', '#1d4ed8'),           # 美国 · 纳斯达克100
     ('sh513500', '标普500ETF博时', '标普500', '#0284c7'),      # 美国 · 标普500
     ('sh513400', '道琼斯ETF鹏华', '道琼斯', '#0f766e'),         # 美国 · 道琼斯工业
-    ('sh513520', '日经ETF华夏', '日经', '#e11d48'),             # 日本 · 日经225
     ('sh513800', '日本东证指数ETF南方', '东证', '#f97316'),      # 日本 · TOPIX
-    ('sh513030', '德国ETF华安', '德国', '#64748b'),             # 德国 · DAX
     ('sh513080', '法国ETF华安', '法国', '#8b5cf6'),             # 法国 · CAC40
     ('sz164824', '印度基金LOF', '印度', '#d97706'),             # 印度 · Nifty50（LOF）
     ('sz159329', '沙特ETF南方', '沙特', '#16a34a'),             # 沙特 · 富时沙特阿拉伯
@@ -59,8 +56,8 @@ WORLD_CODES = [
     ('sh520580', '新兴亚洲ETF招商', '新兴亚洲', '#db2777'),     # 新兴亚洲 · 精选50
     ('sz159687', '亚太精选ETF南方', '亚太', '#475569'),         # 亚太 · 富时亚太精选
 ]
-SECTOR_CODES = WORLD_CODES                 # 页面展示 13 只（无池外观察）
-POOL = [c[0] for c in WORLD_CODES]         # 窗口中位 / 合格统计用全部 13 只
+SECTOR_CODES = WORLD_CODES                 # 页面展示 10 只（无池外观察）
+POOL = [c[0] for c in WORLD_CODES]         # 窗口中位 / 合格统计用全部 10 只
 POOL_SET = set(POOL)
 WATCH_CODES = []
 WATCH = []

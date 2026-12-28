@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""world_score.py —— 把「世界国家/地区」13 只 ETF 的每日动量得分画成单文件 HTML。
+"""world_score.py —— 把「世界国家/地区」10 只 ETF 的每日动量得分画成单文件 HTML。
 
 数据来源：同目录 world_score_history.jsonl（每行一天，由 world_score_cloud.py 每交易日
           收盘后补算追加并裁剪）；页面默认画最近 60 个交易日，可切 30 / 120 / 250 日。
@@ -29,12 +29,9 @@ KEEP_DAYS = 250   # 最多保留/展示最近 250 个交易日（约一年）
 
 # code, 全称, 简称, 颜色（世界国家/地区池：A 股场内可买）
 CODES = [
-    ('sh513100', '纳指ETF国泰', '纳指', '#1d4ed8'),           # 美国 · 纳斯达克100
     ('sh513500', '标普500ETF博时', '标普500', '#0284c7'),      # 美国 · 标普500
     ('sh513400', '道琼斯ETF鹏华', '道琼斯', '#0f766e'),         # 美国 · 道琼斯工业
-    ('sh513520', '日经ETF华夏', '日经', '#e11d48'),             # 日本 · 日经225
     ('sh513800', '日本东证指数ETF南方', '东证', '#f97316'),      # 日本 · TOPIX
-    ('sh513030', '德国ETF华安', '德国', '#64748b'),             # 德国 · DAX
     ('sh513080', '法国ETF华安', '法国', '#8b5cf6'),             # 法国 · CAC40
     ('sz164824', '印度基金LOF', '印度', '#d97706'),             # 印度 · Nifty50（LOF）
     ('sz159329', '沙特ETF南方', '沙特', '#16a34a'),             # 沙特 · 富时沙特阿拉伯
@@ -106,7 +103,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>世界国家/地区 · 13 只 ETF 动量得分曲线</title>
+<title>世界国家/地区 · 10 只 ETF 动量得分曲线</title>
 <style>
   :root{
     --bg:#f5f6f8; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
@@ -224,7 +221,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
 <div class="wrap">
   <header>
     <div>
-      <h1>世界国家/地区 · 13 只 ETF 动量得分曲线<span class="tag">A 股场内可买 · 美国 / 日本 / 德国 / 法国 / 印度 / 沙特 / 巴西 / 东南亚 / 新兴亚洲 / 亚太</span></h1>
+      <h1>世界国家/地区 · 10 只 ETF 动量得分曲线<span class="tag">A 股场内可买 · 美国 / 日本 / 法国 / 印度 / 沙特 / 巴西 / 东南亚 / 新兴亚洲 / 亚太（纳指 / 日经 / 德国 见主策略页）</span></h1>
       <p class="sub" id="subtitle"></p>
     </div>
     <div class="meta" id="meta"></div>
@@ -261,7 +258,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
 
   <div class="two">
     <section class="panel">
-      <div class="ptitle">市场温度：榜首得分 / 中位得分（13 只中）
+      <div class="ptitle">市场温度：榜首得分 / 中位得分（10 只中）
         <span class="lgd"><i style="background:#dc2626"></i>榜首</span>
         <span class="lgd"><i style="background:#2563eb"></i>中位</span>
         <span class="hint" id="tempHint"></span>
@@ -272,7 +269,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
       </div>
     </section>
     <section class="panel">
-      <div class="ptitle">趋势广度：正分只数（13 只中）
+      <div class="ptitle">趋势广度：正分只数（10 只中）
         <span class="lgd"><i style="background:#dc2626"></i>得分 &gt; 0</span>
         <span class="lgd"><i style="background:#d97706"></i>得分 ≥ 1</span>
         <span class="hint" id="brHint"></span>
@@ -455,7 +452,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
     tip.style.top = top + 'px';
   }
 
-  // ---------- 主图（13 条得分曲线）----------
+  // ---------- 主图（10 条得分曲线）----------
   var cv = $('cv'), tip = $('tip'), mainBox = $('mainBox');
   var mainGeom = null;
 
@@ -1064,16 +1061,16 @@ HTML_TMPL = r'''<!DOCTYPE html>
   // ---------- 头部 / 底部 ----------
   function renderHeadFoot(){
     var m = D.meta;
-    $('subtitle').innerHTML = '共 ' + N + ' 个交易日（' + m.start + ' ~ ' + m.end + '）· 世界国家/地区池 13 只（A 股场内可买）· 每交易日收盘后自动补算 · 打分口径同主策略';
+    $('subtitle').innerHTML = '共 ' + N + ' 个交易日（' + m.start + ' ~ ' + m.end + '）· 世界国家/地区池 10 只（A 股场内可买；纳指/日经/德国已在主策略页）· 每交易日收盘后自动补算 · 打分口径同主策略';
     $('meta').innerHTML = '生成时间 ' + m.generated + '<br>来源 world_score_history.jsonl · world_score_cloud.py<br>' +
       '<a href="./all_scores.html">← 三池动量得分（合一）</a> · <a href="./score_curve.html">主策略得分 →</a> · <a href="./sector_score.html">行业池得分 →</a>';
     $('foot').innerHTML =
       '<b>口径说明</b><br>' +
       '· <b>动量得分</b> = 加权对数回归年化收益 × R²：取 T-1 及之前最近 23 或 25 个交易日收盘 + T 日收盘共 24/26 个点，权重从 1 线性递增到 3（越近权重越大），斜率年化后乘拟合优度 R²；得分越高趋势越强，负分代表下跌趋势。<br>' +
-      '· <b>动态窗口</b>：13 只（当日有数据的）以 25 日口径算 R² 取中位数，> 0.65 连续 2 日 → 切 23 日短窗，否则 25 日；连续 2 日满足才切换（带迟滞）。<br>' +
-      '· <b>市场状态</b>：沪深300ETF 510300 / 创业板ETF 159915 / 中证500ETF 510500 三只宽基，用 T-1 收盘与 60 日均线比较，2 只及以上跌破 → 熊市（图上浅红底色）。本页始终展示全部 13 只得分，不切池。<br>' +
+      '· <b>动态窗口</b>：10 只（当日有数据的）以 25 日口径算 R² 取中位数，> 0.65 连续 2 日 → 切 23 日短窗，否则 25 日；连续 2 日满足才切换（带迟滞）。<br>' +
+      '· <b>市场状态</b>：沪深300ETF 510300 / 创业板ETF 159915 / 中证500ETF 510500 三只宽基，用 T-1 收盘与 60 日均线比较，2 只及以上跌破 → 熊市（图上浅红底色）。本页始终展示全部 10 只得分，不切池。<br>' +
       '· <b>参考标签</b>：0 &lt; 得分 &lt; 上限 5/熊市 3、R² &gt; 0、近 3 日无单日跌超 5%——仅按同口径标一个「像候选」的标记，不是买卖信号，也不含费用。<br>' +
-      '· <b>池子</b>：世界国家/地区类、A 股场内可买的 13 只——美国 3（纳指100 513100 / 标普500 513500 / 道琼斯 513400）、日本 2（日经 513520 / 东证 513800）、德国 513030、法国 513080、印度 164824（LOF）、沙特 159329、巴西 520870、东南亚 513730、新兴亚洲 520580、亚太 159687。越南目前只有场外 QDII（天弘越南 008763，无场内价）未纳入；韩国 / 台湾 / 英国等无场内品种。<br>' +
+      '· <b>池子</b>：世界国家/地区类、A 股场内可买的 10 只——美国 2（标普500 513500 / 道琼斯 513400）、日本 1（东证 TOPIX 513800）、法国 513080、印度 164824（LOF）、沙特 159329、巴西 520870、东南亚 513730、新兴亚洲 520580、亚太 159687。纳指 513100 / 日经 513520 / 德国 513030 已在主策略得分页，本页不重复；越南目前只有场外 QDII（天弘越南 008763，无场内价）未纳入；韩国 / 台湾 / 英国等无场内品种。<br>' +
       '· <b>数据</b>：腾讯前复权日线；每个交易日 15:10 结算任务后由 GitHub Actions 自动追加，同日重跑幂等、漏跑次日补齐；页面保留最近 250 个交易日，默认画 60 日。<br>' +
       '<div class="risk">⚠️ 本页仅为历史与每日动量统计观察，不构成任何投资建议。跨境 ETF 有溢价/折价与外汇额度风险（溢价不改变得分，但买入即承担溢价）；得分高低不代表未来收益。</div>';
   }
