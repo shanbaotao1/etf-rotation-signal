@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """world_score.py —— 把「世界国家/地区」13 只 ETF 的每日动量得分画成单文件 HTML。
 
-数据来源：同目录 sector_score_history.jsonl（每行一天，由 sector_score_cloud.py 每交易日
+数据来源：同目录 world_score_history.jsonl（每行一天，由 world_score_cloud.py 每交易日
           收盘后补算追加并裁剪）；页面默认画最近 60 个交易日，可切 30 / 120 / 250 日。
-输出：同目录 sector_score.html（纯标准库生成，无第三方依赖、无 CDN，离线可开）。
+输出：同目录 world_score.html（纯标准库生成，无第三方依赖、无 CDN，离线可开）。
 
 字段（每行）：
   {"date":"2026-12-23","at":"15:25:03","regime":"bear","window":25,"med":0.1323,
@@ -1149,7 +1149,7 @@ def main():
     a = ap.parse_args()
     recs, bad = load_history(a.history)
     if not recs:
-        print('sector_score: 没有可用记录（%s）' % a.history)
+        print('world_score: 没有可用记录（%s）' % a.history)
         return 1
     if len(recs) > KEEP_DAYS:
         recs = recs[-KEEP_DAYS:]
@@ -1158,7 +1158,7 @@ def main():
         'generated': recs[-1].get('at') and (recs[-1]['date'] + ' ' + str(recs[-1]['at'])) or recs[-1]['date'],
     }
     out = render_html(recs, meta, a.out)
-    print('sector_score: %d 个交易日 %s ~ %s → %s (%.0f KB)%s'
+    print('world_score: %d 个交易日 %s ~ %s → %s (%.0f KB)%s'
           % (len(recs), meta['start'], meta['end'], out, os.path.getsize(out) / 1024.0,
              (' 坏行 %d' % bad) if bad else ''))
     return 0
