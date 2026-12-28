@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动量得分曲线 · 三池合一</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+    --accent:#2563eb; --accent-soft:#eff6ff;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink);
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  header{
+    flex:0 0 auto;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:10px 16px;
+    background:var(--card); border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:baseline; gap:10px; white-space:nowrap;}
+  .brand h1{font-size:16px; margin:0; font-weight:700; letter-spacing:.2px;}
+  .brand span{font-size:12px; color:var(--muted);}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap;}
+  .tabs button{
+    appearance:none; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:#334155;
+    padding:7px 16px; border-radius:999px;
+    font-size:13px; font-weight:600; line-height:1; white-space:nowrap;
+    transition:all .15s ease;
+  }
+  .tabs button small{font-weight:400; color:var(--muted); margin-left:4px; font-size:11px;}
+  .tabs button:hover{border-color:#cbd5e1; background:#f8fafc;}
+  .tabs button.on{
+    background:var(--accent); border-color:var(--accent); color:#fff;
+    box-shadow:0 1px 6px rgba(37,99,235,.25);
+  }
+  .tabs button.on small{color:#dbeafe;}
+  .spacer{flex:1;}
+  .hint{font-size:11px; color:var(--muted); white-space:nowrap;}
+  .stage{position:relative; flex:1 1 auto; min-height:0; background:var(--bg);}
+  .stage iframe{
+    position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff;
+    display:none;
+  }
+  .stage iframe.on{display:block;}
+  @media (max-width:760px){
+    header{padding:8px 10px; gap:8px;}
+    .brand span, .hint{display:none;}
+    .tabs button{padding:6px 11px; font-size:12px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>动量得分曲线 · 三池合一</h1>
+    <span>主策略 / 国内行业 / 世界国家地区</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="main" class="on">主策略<small>8 只 · 30日</small></button>
+    <button data-tab="sector">国内行业<small>29+1 只 · 250日</small></button>
+    <button data-tab="world">世界国家/地区<small>13 只 · 250日</small></button>
+  </nav>
+  <span class="spacer"></span>
+  <span class="hint">一个页面三种曲线，点上面按钮切换</span>
+</header>
+
+<div class="stage" id="stage">
+  <iframe id="f-main" data-src="./score_curve.html" title="主策略动量得分曲线"></iframe>
+  <iframe id="f-sector" data-src="./sector_score.html" title="国内行业 ETF 动量得分曲线"></iframe>
+  <iframe id="f-world" data-src="./world_score.html" title="世界国家/地区 ETF 动量得分曲线"></iframe>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var tabs = document.querySelectorAll('#tabs button');
+  var frames = {
+    main: document.getElementById('f-main'),
+    sector: document.getElementById('f-sector'),
+    world: document.getElementById('f-world')
+  };
+  function show(name, push){
+    if(!frames[name]) name = 'main';
+    for(var k in frames){
+      var f = frames[k];
+      if(k === name){
+        if(!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+        f.classList.add('on');
+      } else {
+        f.classList.remove('on');
+      }
+    }
+    for(var i=0;i<tabs.length;i++){
+      tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === name);
+    }
+    if(push && history.replaceState){
+      history.replaceState(null, '', '#' + name);
+    }
+  }
+  for(var i=0;i<tabs.length;i++){
+    (function(btn){
+      btn.addEventListener('click', function(){ show(btn.getAttribute('data-tab'), true); });
+    })(tabs[i]);
+  }
+  var hash = (location.hash || '#main').slice(1);
+  show(frames[hash] ? hash : 'main', false);
+})();
+</script>
+</body>
+</html>
