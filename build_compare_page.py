@@ -184,7 +184,8 @@ def build_html(v1_stats, wf_stats, s357_stats, bj_str):
 <div class="sub"><a href="score_curve.html" style="color:#2563eb;text-decoration:none;font-weight:600">📈 每日动量得分曲线（近30个交易日）→</a></div>
 <div class="sub"><a href="sector_score.html" style="color:#2563eb;text-decoration:none;font-weight:600">🏭 轮动V1 定稿池 29 只 + 机器人观察 · 动量得分曲线（近一年）→</a></div>
 <div class="sub"><a href="world_score.html" style="color:#2563eb;text-decoration:none;font-weight:600">🌍 世界国家/地区 10 只 · 动量得分曲线（近一年）→</a></div>
-<div class="sub"><a href="all_scores.html" style="color:#2563eb;text-decoration:none;font-weight:600">🧭 三池动量得分合一（主策略 / 国内行业 / 世界国家地区）→</a></div>
+<div class="sub"><a href="all_scores.html" style="color:#2563eb;text-decoration:none;font-weight:600">🧭 动量得分曲线合一（主策略 / 国内行业 / 世界国家地区 / 得分×ER 预警）→</a></div>
+<div class="sub"><a href="er_watch.html" style="color:#b45309;text-decoration:none;font-weight:600">🚨 得分 × ER 背离预警（只读观察，不参与仓位）→</a></div>
 
 <div class="card">
   <h3>📊 收益对照表（含成本，基准 {BENCHMARK_NAME}）</h3>

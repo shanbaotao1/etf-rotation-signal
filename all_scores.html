@@ -59,22 +59,24 @@
 
 <header>
   <div class="brand">
-    <h1>动量得分曲线 · 三池合一</h1>
-    <span>主策略 / 国内行业 / 世界国家地区</span>
+    <h1>动量得分曲线 · 四合一</h1>
+    <span>主策略 / 国内行业 / 世界国家地区 / 得分×ER 预警</span>
   </div>
   <nav class="tabs" id="tabs">
     <button data-tab="main" class="on">主策略<small>8 只 · 30日</small></button>
     <button data-tab="sector">国内行业<small>29+1 只 · 250日</small></button>
     <button data-tab="world">世界国家/地区<small>10 只 · 250日</small></button>
+    <button data-tab="er">得分×ER 预警<small>8 只 · 只读</small></button>
   </nav>
   <span class="spacer"></span>
-  <span class="hint">一个页面三种曲线，点上面按钮切换</span>
+  <span class="hint">一个页面四种视图，点上面按钮切换</span>
 </header>
 
 <div class="stage" id="stage">
   <iframe id="f-main" data-src="./score_curve.html" title="主策略动量得分曲线"></iframe>
   <iframe id="f-sector" data-src="./sector_score.html" title="国内行业 ETF 动量得分曲线"></iframe>
   <iframe id="f-world" data-src="./world_score.html" title="世界国家/地区 ETF 动量得分曲线"></iframe>
+  <iframe id="f-er" data-src="./er_watch.html" title="得分 × ER 背离预警"></iframe>
 </div>
 
 <script>
@@ -84,7 +86,8 @@
   var frames = {
     main: document.getElementById('f-main'),
     sector: document.getElementById('f-sector'),
-    world: document.getElementById('f-world')
+    world: document.getElementById('f-world'),
+    er: document.getElementById('f-er')
   };
   function show(name, push){
     if(!frames[name]) name = 'main';
