@@ -48,3 +48,14 @@
   数据写入 `sector_score_history.jsonl`（滚动 250 个交易日）+ `sector_score_state.json`（动态窗口状态）；同日重跑幂等、漏跑次日补齐。
   行情源：腾讯前复权主源（与回测矩阵同源）→ 东财 → baostock 前复权兜底（新浪不复权仅手动调试）。种子历史由 `_sector_seed.py`（本地矩阵 + baostock）生成，2019 起全量存档在本地 `_sector_score_full.jsonl`。
 - 仅观察 29 只定稿池 + 机器人 ETF 动量强弱（V1 标签只按分数 / R² / 近3日大跌过滤，不套用熊市避险池；机器人标「观察」），不产生交易信号；不构成投资建议。
+
+## 得分 × ER 背离预警（er_watch.html，只读观察）
+
+- 网址：`https://shanbaotao1.github.io/etf-rotation-signal/er_watch.html`（四合一页 `all_scores.html#er` 也有页签）。
+- 内容：主策略 8 只 ETF（主池 5 + 熊市避险篮 6 的并集）每日 `score / 年化 / R² / ER`；
+  榜首 score 与 ER 的近 120 日双轴走势、score×ER 散点（近 250 日）、按状态分组的事后收益统计、最近 20 次「榜首高分低 ER」记录。
+- 口径：与 `score_curve_cloud.py` 同一套（判市 / 动态窗 23·25 / 权重 1→3 / cap 5·3）；
+  `ER = |ln P_末 − ln P_首| / Σ|Δln P|`（Kaufman 效率系数，1＝直线、0＝来回拉锯）。
+  分级：`score≥0.70 且 ER<0.45`＝**警戒**（分数高但路径曲折）；`score≥0.70 且 ER≥0.60`＝**确认**；`score<0.30 且 ER≥0.60`＝**防御**（走平的债，不是机会）。
+- 更新：主工作流 15:10 步骤 `python er_watch_cloud.py` 补算当日 → 写 `er_watch_history.jsonl`（滚动 1500 交易日）+ `er_watch_state.json` → 重画 `er_watch.html`；同日重跑幂等。
+- 定位：**只读提示，不参与选股/仓位**。已实测两个规则化方向（高分低 ER 硬过滤、ER 条件化缓冲带）在完整组合上均未通过评估，故不进实盘；历史统计为样本内描述，不构成投资建议。
