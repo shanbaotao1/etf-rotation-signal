@@ -396,7 +396,7 @@ HTML_TOP = '''<!DOCTYPE html>
   </div>
 
   <footer>
-    <div class="formula">y_i = ln(P_i), i = 0…25；w_i = linspace(1, 3, 26)；score = (exp(b·250) − 1) · R²；ER = |y_末 − y_首| / Σ|y_i − y_{i−1}|</div>
+    <div class="formula">y_i = ln(P_i), i = 0…25；w_i = linspace(1, 3, 26)，回归用 w_i²（等效 1→9）、R² 分母用未加权均值 mean(y)；score = (exp(b·250) − 1) · R²；ER = |y_末 − y_首| / Σ|y_i − y_{i−1}|</div>
     <div>用途：<b>只用来读分</b>——分数高不等于走势顺，ER 低说明这波涨幅是反复拉锯换来的，容易把「震荡向上」误读成「直线趋势」。它不是卖出信号。</div>
     <div>已测过两个规则化方向（高分低 ER 硬过滤、ER 条件化缓冲带），含抄底 30% 的完整组合上均未通过冻结评估，故此处只展示、不进实盘。历史统计为样本内描述（2020-10 ~ 2026-12），不代表未来。</div>
     <div><a href="./all_scores.html">← 返回三池动量得分曲线</a> · 数据随每日 15:10 收盘任务自动更新（<code>er_watch_cloud.py</code>）</div>

@@ -69,7 +69,7 @@
     <button data-tab="er">得分×ER 预警<small>8 只 · 只读</small></button>
   </nav>
   <span class="spacer"></span>
-  <span class="hint">一个页面四种视图，点上面按钮切换</span>
+  <span class="hint">打开默认主策略，点上面按钮切换四种视图</span>
 </header>
 
 <div class="stage" id="stage">
@@ -89,7 +89,7 @@
     world: document.getElementById('f-world'),
     er: document.getElementById('f-er')
   };
-  function show(name, push){
+  function show(name){
     if(!frames[name]) name = 'main';
     for(var k in frames){
       var f = frames[k];
@@ -103,17 +103,14 @@
     for(var i=0;i<tabs.length;i++){
       tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === name);
     }
-    if(push && history.replaceState){
-      history.replaceState(null, '', '#' + name);
-    }
   }
   for(var i=0;i<tabs.length;i++){
     (function(btn){
-      btn.addEventListener('click', function(){ show(btn.getAttribute('data-tab'), true); });
+      btn.addEventListener('click', function(){ show(btn.getAttribute('data-tab')); });
     })(tabs[i]);
   }
-  var hash = (location.hash || '#main').slice(1);
-  show(frames[hash] ? hash : 'main', false);
+  // 2026-12-30：打开一律默认「主策略」——不再读 location.hash（旧链接/书签里的 #er、#sector 不再生效）
+  show('main');
 })();
 </script>
 </body>

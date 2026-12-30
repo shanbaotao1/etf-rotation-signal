@@ -716,7 +716,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
   function buildTexts(meta){
     document.getElementById('subtitle').innerHTML =
       '最近 30 个交易日滚动窗口（每交易日收盘后追加新点、自动替换最旧点）。' +
-      '横轴 时间 · 纵轴 动量得分 = 年化收益 × R²（25 根 T-1 收盘 + T 日价，权重 1→3 线性加权拟合）。' +
+      '横轴 时间 · 纵轴 动量得分 = 年化收益 × R²（25 根 T-1 收盘 + T 日价；权重 linspace(1,3) 的平方入回归即等效 1→9、R² 分母用未加权均值，与实盘/回测同一函数）。' +
       '只画当日实际参与打分的池：<b>非熊 = 主池 5 只</b>，<b>熊市 = 避险篮 6 只</b>；曲线空档 = 该标的当日未参与打分。';
     document.getElementById('meta').innerHTML =
       '数据区间 ' + meta.start + ' ~ ' + meta.end + '（' + meta.days + ' 个交易日）<br>' +

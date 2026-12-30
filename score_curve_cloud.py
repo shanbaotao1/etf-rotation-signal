@@ -177,7 +177,12 @@ def fetch_code(code):
 
 # ============================ 打分 / 口径 ============================
 def calc_score(closes, current_price, m_days):
-    """年化收益 × R²，权重 linspace(1, LIN_MAX, len)；与主脚本 calculate_score_exponential 同式。
+    """年化收益 × R²；与实盘/回测 online_etf_rotation.calculate_score_exponential 逐位同式。
+
+    ★ 2026-12-30 口径校正（此前网页版与实盘不一致；对比回测见 _evolution/reports/T20261230_webf.md）：
+      ① 回归权重是 w²：实盘 np.polyfit(x, y, 1, w=linspace(1, LIN_MAX)) 的 w 乘在
+         「未平方残差」上 → 等效平方权重（1→9），不是 1→3；
+      ② R² 的 ss_tot 用「未加权均值」mean(y)，不是加权均值；分子/分母都仍用线性权重 w（1→3）。
     返回 (ann, r2, score)；数据不足返回 (0, 0, 0)。"""
     if len(closes) < m_days:
         return 0.0, 0.0, 0.0
@@ -185,22 +190,24 @@ def calc_score(closes, current_price, m_days):
     ys = [math.log(p) for p in prices]
     n = len(ys)
     xs = list(range(n))
-    ws = [1.0 + (LIN_MAX - 1.0) * i / (n - 1) for i in range(n)]
-    sw = sum(ws)
-    xm = sum(w * x for w, x in zip(ws, xs)) / sw
-    ym = sum(w * y for w, y in zip(ws, ys)) / sw
-    sxx = sum(w * (x - xm) ** 2 for w, x in zip(ws, xs))
-    sxy = sum(w * (x - xm) * (y - ym) for w, x, y in zip(ws, xs, ys))
+    ws = [1.0 + (LIN_MAX - 1.0) * i / (n - 1) for i in range(n)]   # R² 权重（线性 1→3）
+    wf = [w * w for w in ws]                                       # 回归权重（w²，等价 np.polyfit(w=…)）
+    sw = sum(wf)
+    xm = sum(w * x for w, x in zip(wf, xs)) / sw
+    ym = sum(w * y for w, y in zip(wf, ys)) / sw
+    sxx = sum(w * (x - xm) ** 2 for w, x in zip(wf, xs))
+    sxy = sum(w * (x - xm) * (y - ym) for w, x, y in zip(wf, xs, ys))
     if sxx <= 0:
         return 0.0, 0.0, 0.0
     slope = sxy / sxx
     intercept = ym - slope * xm
     ann = math.exp(slope * 250.0) - 1.0
+    ybar = sum(ys) / n
     ssr = 0.0
     for w, x, y in zip(ws, xs, ys):
         yp = slope * x + intercept
         ssr += w * (y - yp) ** 2
-    sst = sum(w * (y - ym) ** 2 for w, y in zip(ws, ys))
+    sst = sum(w * (y - ybar) ** 2 for w, y in zip(ws, ys))
     r2 = (1.0 - ssr / sst) if sst > 0 else 0.0
     return ann, r2, ann * r2
 

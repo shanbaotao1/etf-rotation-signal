@@ -8,7 +8,7 @@
      腾讯前复权（主源，与回测矩阵同源）→ 东财前复权 → baostock 前复权兜底
      （新浪为不复权数据，仅保留手工 SECTOR_SOURCE=sina 调试，不进入自动兜底链）；
   2) 按轮动V1 定稿口径逐日补算：
-       · 得分 = 加权对数回归年化收益 × R²（权重 linspace(1,3)，窗口动态 23/25 日）
+       · 得分 = 加权对数回归年化收益 × R²（权重 linspace(1,3)，回归等效 w² 1→9、R² 分母未加权均值；窗口动态 23/25 日）
        · 动态窗口：29 只池当日之前 25 日 R² 中位数 > 0.65 连续 2 日 → 23 日，否则 25 日
        · 市场状态：510300 / 159915 / 510500 用 T-1 收盘与 60 日均线比较，2 只及以上跌破 → 熊
        · V1 候选资格：0 < 得分 < 上限（非熊 5 / 熊 3），R² > 0，近 3 日无单日跌超 5%
@@ -252,29 +252,37 @@ def fetch_code(code):
 
 # ============================ 打分 / 口径 ============================
 def calc_score(closes, current_price, m_days):
-    """年化收益 × R²，权重 linspace(1, LIN_MAX, len)；返回 (ann, r2, score)。"""
+    """年化收益 × R²；与实盘/回测 online_etf_rotation.calculate_score_exponential 逐位同式。
+
+    ★ 2026-12-30 口径校正（原网页版按 1→3 线性权重回归 + 加权均值 R²，与实盘不一致；
+      对比回测见 _evolution/reports/T20261230_webf.md）：
+      ① 回归权重是 w²（实盘 np.polyfit(w=…) 的 w 乘在未平方残差上，等效 1→9）；
+      ② R² 的 ss_tot 用未加权均值 mean(y)；分子/分母的权重仍用线性 w（1→3）。
+    返回 (ann, r2, score)。"""
     if len(closes) < m_days:
         return 0.0, 0.0, 0.0
     prices = list(closes[-m_days:]) + [current_price]
     n = len(prices)
     ys = [math.log(p) if p > 0 else 0.0 for p in prices]
     xs = list(range(n))
-    ws = [1.0 + (LIN_MAX - 1.0) * i / (n - 1) for i in range(n)]
-    sw = sum(ws)
-    xm = sum(w * x for w, x in zip(ws, xs)) / sw
-    ym = sum(w * y for w, y in zip(ws, ys)) / sw
-    sxx = sum(w * (x - xm) ** 2 for w, x in zip(ws, xs))
-    sxy = sum(w * (x - xm) * (y - ym) for w, x, y in zip(ws, xs, ys))
+    ws = [1.0 + (LIN_MAX - 1.0) * i / (n - 1) for i in range(n)]   # R² 权重（线性 1→3）
+    wf = [w * w for w in ws]                                       # 回归权重（w²，等价 np.polyfit(w=…)）
+    sw = sum(wf)
+    xm = sum(w * x for w, x in zip(wf, xs)) / sw
+    ym = sum(w * y for w, y in zip(wf, ys)) / sw
+    sxx = sum(w * (x - xm) ** 2 for w, x in zip(wf, xs))
+    sxy = sum(w * (x - xm) * (y - ym) for w, x, y in zip(wf, xs, ys))
     if sxx <= 0:
         return 0.0, 0.0, 0.0
     slope = sxy / sxx
     intercept = ym - slope * xm
     ann = math.exp(slope * 250.0) - 1.0
+    ybar = sum(ys) / n
     ssr = 0.0
     for w, x, y in zip(ws, xs, ys):
         yp = slope * x + intercept
         ssr += w * (y - yp) ** 2
-    sst = sum(w * (y - ym) ** 2 for w, y in zip(ws, ys))
+    sst = sum(w * (y - ybar) ** 2 for w, y in zip(ws, ys))
     r2 = (1.0 - ssr / sst) if sst > 0 else 0.0
     return ann, r2, ann * r2
 
