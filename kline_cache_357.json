@@ -1,12 +1,7 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "data": {
     "513100.XSHG": [
-      {
-        "close": 2.29,
-        "volume": 188063287.0,
-        "amount": 0.0
-      },
       {
         "close": 2.239,
         "volume": 202945148.0,
@@ -226,14 +221,14 @@
         "close": 2.207,
         "volume": 129857472.0,
         "amount": 0.0
+      },
+      {
+        "close": 2.181,
+        "volume": 117069046.0,
+        "amount": 0.0
       }
     ],
     "513520.XSHG": [
-      {
-        "close": 2.223,
-        "volume": 99864928.0,
-        "amount": 0.0
-      },
       {
         "close": 2.18,
         "volume": 124408800.0,
@@ -453,14 +448,241 @@
         "close": 2.028,
         "volume": 70436500.0,
         "amount": 0.0
+      },
+      {
+        "close": 2.009,
+        "volume": 45711800.0,
+        "amount": 0.0
+      }
+    ],
+    "513030.XSHG": [
+      {
+        "close": 1.789,
+        "volume": 63560700.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.776,
+        "volume": 41594700.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.77,
+        "volume": 42773400.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.791,
+        "volume": 49679000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.845,
+        "volume": 90863700.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.807,
+        "volume": 93765600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.792,
+        "volume": 81588796.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.844,
+        "volume": 76094829.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.845,
+        "volume": 82030900.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.876,
+        "volume": 82338100.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.865,
+        "volume": 43475200.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.835,
+        "volume": 56821600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.833,
+        "volume": 58289500.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.763,
+        "volume": 90253800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.733,
+        "volume": 132952398.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.675,
+        "volume": 102660100.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.67,
+        "volume": 82851299.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.685,
+        "volume": 77756187.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.665,
+        "volume": 56484613.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.684,
+        "volume": 62156700.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.702,
+        "volume": 74523897.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.708,
+        "volume": 60192820.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.694,
+        "volume": 41996120.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.693,
+        "volume": 45156500.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.707,
+        "volume": 38568000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.699,
+        "volume": 45672600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.701,
+        "volume": 25584300.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.723,
+        "volume": 36109200.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.712,
+        "volume": 30531298.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.721,
+        "volume": 34685500.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.666,
+        "volume": 59583500.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.671,
+        "volume": 40941200.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.666,
+        "volume": 28959302.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.649,
+        "volume": 43012628.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.652,
+        "volume": 43842000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.658,
+        "volume": 32429300.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.674,
+        "volume": 34396720.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.692,
+        "volume": 44274860.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.702,
+        "volume": 43205954.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.73,
+        "volume": 46844210.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.74,
+        "volume": 41853546.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.72,
+        "volume": 44755110.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.723,
+        "volume": 31742000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.717,
+        "volume": 29495000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.705,
+        "volume": 31328300.0,
+        "amount": 0.0
       }
     ],
     "513130.XSHG": [
-      {
-        "close": 0.463,
-        "volume": 3315998154.0,
-        "amount": 0.0
-      },
       {
         "close": 0.461,
         "volume": 4563072178.0,
@@ -680,14 +902,14 @@
         "close": 0.434,
         "volume": 3272510071.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.435,
+        "volume": 2450023179.0,
+        "amount": 0.0
       }
     ],
     "510180.XSHG": [
-      {
-        "close": 3.636,
-        "volume": 19637800.0,
-        "amount": 0.0
-      },
       {
         "close": 3.603,
         "volume": 22099000.0,
@@ -907,14 +1129,14 @@
         "close": 3.669,
         "volume": 21908151.0,
         "amount": 0.0
+      },
+      {
+        "close": 3.703,
+        "volume": 19182650.0,
+        "amount": 0.0
       }
     ],
     "159915.XSHE": [
-      {
-        "close": 2.535,
-        "volume": 4965265554.0,
-        "amount": 0.0
-      },
       {
         "close": 2.435,
         "volume": 5357123541.0,
@@ -1134,14 +1356,14 @@
         "close": 2.212,
         "volume": 3327197695.0,
         "amount": 0.0
+      },
+      {
+        "close": 2.243,
+        "volume": 3593159859.0,
+        "amount": 0.0
       }
     ],
     "510500.XSHG": [
-      {
-        "close": 6.49,
-        "volume": 722132538.0,
-        "amount": 0.0
-      },
       {
         "close": 6.305,
         "volume": 616130364.0,
@@ -1361,14 +1583,14 @@
         "close": 6.36,
         "volume": 342271895.0,
         "amount": 0.0
+      },
+      {
+        "close": 6.491,
+        "volume": 534119698.0,
+        "amount": 0.0
       }
     ],
     "588120.XSHG": [
-      {
-        "close": 0.679,
-        "volume": 80575900.0,
-        "amount": 0.0
-      },
       {
         "close": 0.643,
         "volume": 94911800.0,
@@ -1588,241 +1810,241 @@
         "close": 0.621,
         "volume": 102309400.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.638,
+        "volume": 60237100.0,
+        "amount": 0.0
       }
     ],
-    "512480.XSHG": [
+    "515070.XSHG": [
       {
-        "close": 0.757,
-        "volume": 1358449784.0,
+        "close": 0.844,
+        "volume": 143325430.0,
         "amount": 0.0
       },
       {
-        "close": 0.72,
-        "volume": 1773960272.0,
+        "close": 0.86,
+        "volume": 149038227.0,
         "amount": 0.0
       },
       {
-        "close": 0.738,
-        "volume": 1571068816.0,
+        "close": 0.822,
+        "volume": 151672800.0,
         "amount": 0.0
       },
       {
-        "close": 0.702,
-        "volume": 1731863086.0,
+        "close": 0.885,
+        "volume": 163279377.0,
         "amount": 0.0
       },
       {
-        "close": 0.772,
-        "volume": 2111625333.0,
+        "close": 0.894,
+        "volume": 172239843.0,
         "amount": 0.0
       },
       {
-        "close": 0.799,
-        "volume": 2447518333.0,
+        "close": 0.858,
+        "volume": 124277930.0,
         "amount": 0.0
       },
       {
-        "close": 0.775,
-        "volume": 1511430156.0,
+        "close": 0.866,
+        "volume": 83322100.0,
         "amount": 0.0
       },
       {
-        "close": 0.775,
-        "volume": 991181564.0,
+        "close": 0.882,
+        "volume": 88925500.0,
         "amount": 0.0
       },
       {
-        "close": 0.785,
-        "volume": 1130874485.0,
+        "close": 0.912,
+        "volume": 125029234.0,
         "amount": 0.0
       },
       {
-        "close": 0.809,
-        "volume": 1459407643.0,
+        "close": 0.902,
+        "volume": 214262896.0,
         "amount": 0.0
       },
       {
-        "close": 0.813,
-        "volume": 1931409401.0,
+        "close": 0.885,
+        "volume": 104035100.0,
         "amount": 0.0
       },
       {
-        "close": 0.793,
-        "volume": 1670885066.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.749,
-        "volume": 1525269207.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.759,
-        "volume": 1725158349.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.771,
-        "volume": 1469598400.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.779,
-        "volume": 1438000406.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.745,
-        "volume": 1239641085.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.748,
-        "volume": 1402245153.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.759,
-        "volume": 1525978883.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.708,
-        "volume": 1579535790.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.696,
-        "volume": 1388116557.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.766,
-        "volume": 1777631842.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.843,
-        "volume": 2761151547.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.837,
-        "volume": 1616760866.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.853,
-        "volume": 1542066611.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.841,
-        "volume": 1004514830.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.821,
-        "volume": 1698674295.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.799,
-        "volume": 1319937799.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.825,
-        "volume": 1582837036.0,
+        "close": 0.839,
+        "volume": 157292900.0,
         "amount": 0.0
       },
       {
         "close": 0.827,
-        "volume": 1209797702.0,
+        "volume": 159113800.0,
         "amount": 0.0
       },
       {
-        "close": 0.835,
-        "volume": 2169111628.0,
+        "close": 0.837,
+        "volume": 86910700.0,
         "amount": 0.0
       },
       {
-        "close": 0.807,
-        "volume": 1473701383.0,
+        "close": 0.819,
+        "volume": 104563675.0,
         "amount": 0.0
       },
       {
-        "close": 0.794,
-        "volume": 1271449200.0,
+        "close": 0.784,
+        "volume": 103072896.0,
         "amount": 0.0
       },
       {
-        "close": 0.808,
-        "volume": 1398439313.0,
+        "close": 0.805,
+        "volume": 115185116.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.81,
+        "volume": 169897800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.78,
+        "volume": 144636400.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.777,
+        "volume": 73814000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.855,
+        "volume": 211681078.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.915,
+        "volume": 256113797.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.892,
+        "volume": 114452947.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.913,
+        "volume": 126469700.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.902,
+        "volume": 89465900.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.877,
+        "volume": 148710900.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.854,
+        "volume": 110885400.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.876,
+        "volume": 87085400.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.878,
+        "volume": 81887800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.878,
+        "volume": 90900800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.856,
+        "volume": 78427312.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.855,
+        "volume": 57486100.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.86,
+        "volume": 92999600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.876,
+        "volume": 97379200.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.883,
+        "volume": 115934600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.871,
+        "volume": 97314800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.881,
+        "volume": 90326600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.843,
+        "volume": 115991388.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.818,
+        "volume": 94228700.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.825,
+        "volume": 79275100.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.803,
+        "volume": 69761800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 0.796,
+        "volume": 59720300.0,
         "amount": 0.0
       },
       {
         "close": 0.809,
-        "volume": 1285920519.0,
+        "volume": 81418500.0,
         "amount": 0.0
       },
       {
-        "close": 0.807,
-        "volume": 1039805167.0,
+        "close": 0.803,
+        "volume": 67232000.0,
         "amount": 0.0
       },
       {
-        "close": 0.804,
-        "volume": 962886814.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.802,
-        "volume": 950379200.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.767,
-        "volume": 1453259659.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.746,
-        "volume": 1288768139.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.752,
-        "volume": 1136155868.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.728,
-        "volume": 1151941300.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.718,
-        "volume": 1014988040.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.725,
-        "volume": 991349670.0,
-        "amount": 0.0
-      },
-      {
-        "close": 0.725,
-        "volume": 991483951.0,
+        "close": 0.825,
+        "volume": 75784700.0,
         "amount": 0.0
       }
     ],
     "516510.XSHG": [
-      {
-        "close": 1.398,
-        "volume": 49713852.0,
-        "amount": 0.0
-      },
       {
         "close": 1.326,
         "volume": 57779652.0,
@@ -2042,14 +2264,14 @@
         "close": 1.388,
         "volume": 64196174.0,
         "amount": 0.0
+      },
+      {
+        "close": 1.49,
+        "volume": 135279221.0,
+        "amount": 0.0
       }
     ],
     "159667.XSHE": [
-      {
-        "close": 0.507,
-        "volume": 189480200.0,
-        "amount": 0.0
-      },
       {
         "close": 0.482,
         "volume": 246862062.0,
@@ -2269,14 +2491,14 @@
         "close": 0.48,
         "volume": 251665400.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.489,
+        "volume": 214987700.0,
+        "amount": 0.0
       }
     ],
     "159755.XSHE": [
-      {
-        "close": 0.732,
-        "volume": 242056081.0,
-        "amount": 0.0
-      },
       {
         "close": 0.728,
         "volume": 298193569.0,
@@ -2496,14 +2718,241 @@
         "close": 0.694,
         "volume": 584063500.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.704,
+        "volume": 400071301.0,
+        "amount": 0.0
+      }
+    ],
+    "516160.XSHG": [
+      {
+        "close": 1.905,
+        "volume": 76172733.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.952,
+        "volume": 93576145.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.981,
+        "volume": 60243895.0,
+        "amount": 0.0
+      },
+      {
+        "close": 2.053,
+        "volume": 87001806.0,
+        "amount": 0.0
+      },
+      {
+        "close": 2.141,
+        "volume": 189018514.0,
+        "amount": 0.0
+      },
+      {
+        "close": 2.092,
+        "volume": 160998665.0,
+        "amount": 0.0
+      },
+      {
+        "close": 2.052,
+        "volume": 112288723.0,
+        "amount": 0.0
+      },
+      {
+        "close": 2.058,
+        "volume": 76415384.0,
+        "amount": 0.0
+      },
+      {
+        "close": 2.049,
+        "volume": 82799516.0,
+        "amount": 0.0
+      },
+      {
+        "close": 2.014,
+        "volume": 59443395.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.964,
+        "volume": 72855424.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.935,
+        "volume": 63207944.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.912,
+        "volume": 52901599.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.91,
+        "volume": 50056013.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.882,
+        "volume": 41130375.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.825,
+        "volume": 46434632.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.847,
+        "volume": 51399213.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.85,
+        "volume": 70644004.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.772,
+        "volume": 48439818.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.751,
+        "volume": 52585050.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.875,
+        "volume": 76682760.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.917,
+        "volume": 95152487.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.902,
+        "volume": 66358496.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.893,
+        "volume": 76770186.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.898,
+        "volume": 76879778.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.822,
+        "volume": 54368615.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.805,
+        "volume": 41623019.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.831,
+        "volume": 50098194.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.818,
+        "volume": 48962065.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.834,
+        "volume": 31710520.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.822,
+        "volume": 32827173.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.842,
+        "volume": 65284001.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.845,
+        "volume": 37174491.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.855,
+        "volume": 36557260.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.843,
+        "volume": 52494905.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.82,
+        "volume": 33268260.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.848,
+        "volume": 37980716.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.83,
+        "volume": 46409526.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.801,
+        "volume": 32125825.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.8,
+        "volume": 27219003.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.785,
+        "volume": 32052600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.793,
+        "volume": 34545920.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.759,
+        "volume": 39720788.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.779,
+        "volume": 41322202.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.813,
+        "volume": 50711888.0,
+        "amount": 0.0
       }
     ],
     "512710.XSHG": [
-      {
-        "close": 0.608,
-        "volume": 734958962.0,
-        "amount": 0.0
-      },
       {
         "close": 0.585,
         "volume": 698365500.0,
@@ -2723,14 +3172,14 @@
         "close": 0.553,
         "volume": 325150100.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.565,
+        "volume": 470286100.0,
+        "amount": 0.0
       }
     ],
     "159227.XSHE": [
-      {
-        "close": 0.946,
-        "volume": 151749900.0,
-        "amount": 0.0
-      },
       {
         "close": 0.911,
         "volume": 204060900.0,
@@ -2950,14 +3399,241 @@
         "close": 0.819,
         "volume": 116265800.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.839,
+        "volume": 121566000.0,
+        "amount": 0.0
+      }
+    ],
+    "510410.XSHG": [
+      {
+        "close": 1.706,
+        "volume": 8004300.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.693,
+        "volume": 5871599.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.69,
+        "volume": 8893500.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.731,
+        "volume": 6405200.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.719,
+        "volume": 14769600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.692,
+        "volume": 18960600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.712,
+        "volume": 5345500.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.697,
+        "volume": 5243892.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.703,
+        "volume": 4533630.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.668,
+        "volume": 5785800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.652,
+        "volume": 4382600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.627,
+        "volume": 6378300.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.619,
+        "volume": 17140300.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.609,
+        "volume": 6203000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.598,
+        "volume": 8674300.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.58,
+        "volume": 7428000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.595,
+        "volume": 5858400.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.564,
+        "volume": 3531646.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.549,
+        "volume": 3919500.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.57,
+        "volume": 5038824.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.625,
+        "volume": 5489600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.631,
+        "volume": 6774825.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.652,
+        "volume": 9079236.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.647,
+        "volume": 4658200.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.646,
+        "volume": 5259400.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.603,
+        "volume": 7804625.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.612,
+        "volume": 3714743.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.652,
+        "volume": 4380862.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.654,
+        "volume": 4590000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.655,
+        "volume": 6200139.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.634,
+        "volume": 4094000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.642,
+        "volume": 2643800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.637,
+        "volume": 2929800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.646,
+        "volume": 5952000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.656,
+        "volume": 6873700.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.653,
+        "volume": 5989226.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.646,
+        "volume": 3984000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.644,
+        "volume": 6238000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.643,
+        "volume": 5016400.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.631,
+        "volume": 4512900.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.623,
+        "volume": 3507700.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.627,
+        "volume": 5552300.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.621,
+        "volume": 3656800.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.644,
+        "volume": 3090401.0,
+        "amount": 0.0
+      },
+      {
+        "close": 1.686,
+        "volume": 15100600.0,
+        "amount": 0.0
       }
     ],
     "159980.XSHE": [
-      {
-        "close": 2.12,
-        "volume": 140916100.0,
-        "amount": 0.0
-      },
       {
         "close": 2.1,
         "volume": 224327402.0,
@@ -3177,14 +3853,14 @@
         "close": 1.808,
         "volume": 224433000.0,
         "amount": 0.0
+      },
+      {
+        "close": 1.896,
+        "volume": 769424036.0,
+        "amount": 0.0
       }
     ],
     "159985.XSHE": [
-      {
-        "close": 2.153,
-        "volume": 81769200.0,
-        "amount": 0.0
-      },
       {
         "close": 2.153,
         "volume": 79348567.0,
@@ -3404,14 +4080,14 @@
         "close": 2.155,
         "volume": 70435446.0,
         "amount": 0.0
+      },
+      {
+        "close": 2.171,
+        "volume": 80591300.0,
+        "amount": 0.0
       }
     ],
     "512290.XSHG": [
-      {
-        "close": 0.976,
-        "volume": 90201500.0,
-        "amount": 0.0
-      },
       {
         "close": 0.974,
         "volume": 108601941.0,
@@ -3631,14 +4307,14 @@
         "close": 0.954,
         "volume": 40546800.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.975,
+        "volume": 53311700.0,
+        "amount": 0.0
       }
     ],
     "159992.XSHE": [
-      {
-        "close": 0.785,
-        "volume": 641247599.0,
-        "amount": 0.0
-      },
       {
         "close": 0.785,
         "volume": 877665941.0,
@@ -3858,14 +4534,14 @@
         "close": 0.767,
         "volume": 387839901.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.784,
+        "volume": 524894935.0,
+        "amount": 0.0
       }
     ],
     "159928.XSHE": [
-      {
-        "close": 0.66,
-        "volume": 428737652.0,
-        "amount": 0.0
-      },
       {
         "close": 0.676,
         "volume": 905662265.0,
@@ -4085,14 +4761,14 @@
         "close": 0.732,
         "volume": 597675800.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.735,
+        "volume": 615486600.0,
+        "amount": 0.0
       }
     ],
     "159865.XSHE": [
-      {
-        "close": 0.515,
-        "volume": 167937502.0,
-        "amount": 0.0
-      },
       {
         "close": 0.51,
         "volume": 174397600.0,
@@ -4312,14 +4988,14 @@
         "close": 0.514,
         "volume": 220449100.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.518,
+        "volume": 209191488.0,
+        "amount": 0.0
       }
     ],
     "512000.XSHG": [
-      {
-        "close": 0.465,
-        "volume": 1903125221.0,
-        "amount": 0.0
-      },
       {
         "close": 0.46,
         "volume": 1875652840.0,
@@ -4539,241 +5215,468 @@
         "close": 0.458,
         "volume": 1497862603.0,
         "amount": 0.0
+      },
+      {
+        "close": 0.462,
+        "volume": 1592765900.0,
+        "amount": 0.0
       }
     ],
-    "511260.XSHG": [
+    "511090.XSHG": [
       {
-        "close": 135.666,
-        "volume": 5848732.0,
+        "close": 120.268,
+        "volume": 72580422.0,
         "amount": 0.0
       },
       {
-        "close": 135.327,
-        "volume": 17427890.0,
+        "close": 120.59,
+        "volume": 53955522.0,
         "amount": 0.0
       },
       {
-        "close": 135.47,
-        "volume": 10821400.0,
+        "close": 121.312,
+        "volume": 40037461.0,
         "amount": 0.0
       },
       {
-        "close": 135.71,
-        "volume": 10894098.0,
+        "close": 121.288,
+        "volume": 49218233.0,
         "amount": 0.0
       },
       {
-        "close": 135.784,
-        "volume": 11266737.0,
+        "close": 121.451,
+        "volume": 38418193.0,
         "amount": 0.0
       },
       {
-        "close": 135.885,
-        "volume": 36695724.0,
+        "close": 122.0,
+        "volume": 35590708.0,
         "amount": 0.0
       },
       {
-        "close": 136.133,
-        "volume": 15333000.0,
+        "close": 122.018,
+        "volume": 51224585.0,
         "amount": 0.0
       },
       {
-        "close": 136.122,
-        "volume": 37598540.0,
+        "close": 121.651,
+        "volume": 41970133.0,
         "amount": 0.0
       },
       {
-        "close": 136.05,
-        "volume": 35320226.0,
+        "close": 120.981,
+        "volume": 51239943.0,
         "amount": 0.0
       },
       {
-        "close": 135.913,
-        "volume": 11890383.0,
+        "close": 121.194,
+        "volume": 51243860.0,
         "amount": 0.0
       },
       {
-        "close": 135.969,
-        "volume": 32999820.0,
+        "close": 121.013,
+        "volume": 56415493.0,
         "amount": 0.0
       },
       {
-        "close": 135.886,
-        "volume": 15659203.0,
+        "close": 119.929,
+        "volume": 78412092.0,
         "amount": 0.0
       },
       {
-        "close": 135.435,
-        "volume": 50282955.0,
+        "close": 120.884,
+        "volume": 52892078.0,
         "amount": 0.0
       },
       {
-        "close": 135.769,
-        "volume": 12875900.0,
+        "close": 121.04,
+        "volume": 52734964.0,
         "amount": 0.0
       },
       {
-        "close": 135.929,
-        "volume": 18695000.0,
+        "close": 121.6,
+        "volume": 43204338.0,
         "amount": 0.0
       },
       {
-        "close": 136.077,
-        "volume": 19761000.0,
+        "close": 121.611,
+        "volume": 53678757.0,
         "amount": 0.0
       },
       {
-        "close": 136.023,
-        "volume": 47690900.0,
+        "close": 121.425,
+        "volume": 51055116.0,
         "amount": 0.0
       },
       {
-        "close": 135.95,
-        "volume": 68273400.0,
+        "close": 121.595,
+        "volume": 36592799.0,
         "amount": 0.0
       },
       {
-        "close": 136.038,
-        "volume": 26994850.0,
+        "close": 121.1,
+        "volume": 42316046.0,
         "amount": 0.0
       },
       {
-        "close": 135.83,
-        "volume": 11627150.0,
+        "close": 121.096,
+        "volume": 46232841.0,
         "amount": 0.0
       },
       {
-        "close": 135.926,
-        "volume": 12425300.0,
+        "close": 120.349,
+        "volume": 56744041.0,
         "amount": 0.0
       },
       {
-        "close": 135.67,
-        "volume": 14762845.0,
+        "close": 121.083,
+        "volume": 34424930.0,
         "amount": 0.0
       },
       {
-        "close": 136.026,
-        "volume": 15138896.0,
+        "close": 121.62,
+        "volume": 42466424.0,
         "amount": 0.0
       },
       {
-        "close": 136.261,
-        "volume": 32316420.0,
+        "close": 121.981,
+        "volume": 43912603.0,
         "amount": 0.0
       },
       {
-        "close": 136.327,
-        "volume": 32835121.0,
+        "close": 122.175,
+        "volume": 41971974.0,
         "amount": 0.0
       },
       {
-        "close": 136.322,
-        "volume": 22643946.0,
+        "close": 121.805,
+        "volume": 39819047.0,
         "amount": 0.0
       },
       {
-        "close": 136.288,
-        "volume": 31381100.0,
+        "close": 122.66,
+        "volume": 45689500.0,
         "amount": 0.0
       },
       {
-        "close": 136.458,
-        "volume": 31723000.0,
+        "close": 122.925,
+        "volume": 38400278.0,
         "amount": 0.0
       },
       {
-        "close": 136.536,
-        "volume": 13337800.0,
+        "close": 122.988,
+        "volume": 41627660.0,
         "amount": 0.0
       },
       {
-        "close": 136.54,
-        "volume": 17127700.0,
+        "close": 123.938,
+        "volume": 47224800.0,
         "amount": 0.0
       },
       {
-        "close": 136.734,
-        "volume": 8902730.0,
+        "close": 123.9,
+        "volume": 50385184.0,
         "amount": 0.0
       },
       {
-        "close": 136.781,
-        "volume": 32479300.0,
+        "close": 124.425,
+        "volume": 38800500.0,
         "amount": 0.0
       },
       {
-        "close": 136.95,
-        "volume": 30672166.0,
+        "close": 124.69,
+        "volume": 37199265.0,
         "amount": 0.0
       },
       {
-        "close": 137.008,
-        "volume": 37344769.0,
+        "close": 124.142,
+        "volume": 55414676.0,
         "amount": 0.0
       },
       {
-        "close": 137.039,
-        "volume": 45585300.0,
+        "close": 124.46,
+        "volume": 42257897.0,
         "amount": 0.0
       },
       {
-        "close": 137.143,
-        "volume": 14460528.0,
+        "close": 123.96,
+        "volume": 45619956.0,
         "amount": 0.0
       },
       {
-        "close": 136.981,
-        "volume": 18857021.0,
+        "close": 123.785,
+        "volume": 36338676.0,
         "amount": 0.0
       },
       {
-        "close": 136.784,
-        "volume": 18722495.0,
+        "close": 124.59,
+        "volume": 45491328.0,
         "amount": 0.0
       },
       {
-        "close": 134.905,
-        "volume": 26647570.0,
+        "close": 124.767,
+        "volume": 42203004.0,
         "amount": 0.0
       },
       {
-        "close": 134.764,
-        "volume": 28664600.0,
+        "close": 124.73,
+        "volume": 43898705.0,
         "amount": 0.0
       },
       {
-        "close": 134.76,
-        "volume": 22807900.0,
+        "close": 124.45,
+        "volume": 41318987.0,
         "amount": 0.0
       },
       {
-        "close": 134.652,
-        "volume": 25963000.0,
+        "close": 124.759,
+        "volume": 55096538.0,
         "amount": 0.0
       },
       {
-        "close": 134.76,
-        "volume": 22533206.0,
+        "close": 125.125,
+        "volume": 34924840.0,
         "amount": 0.0
       },
       {
-        "close": 134.759,
-        "volume": 15543200.0,
+        "close": 125.784,
+        "volume": 42576088.0,
         "amount": 0.0
       },
       {
-        "close": 134.894,
-        "volume": 21748300.0,
+        "close": 125.104,
+        "volume": 51546856.0,
+        "amount": 0.0
+      }
+    ],
+    "518880.XSHG": [
+      {
+        "close": 8.115,
+        "volume": 336851494.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.941,
+        "volume": 422390215.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.989,
+        "volume": 434055099.0,
+        "amount": 0.0
+      },
+      {
+        "close": 8.229,
+        "volume": 858262339.0,
+        "amount": 0.0
+      },
+      {
+        "close": 8.42,
+        "volume": 918802698.0,
+        "amount": 0.0
+      },
+      {
+        "close": 8.253,
+        "volume": 457520467.0,
+        "amount": 0.0
+      },
+      {
+        "close": 8.375,
+        "volume": 412825421.0,
+        "amount": 0.0
+      },
+      {
+        "close": 8.398,
+        "volume": 356309667.0,
+        "amount": 0.0
+      },
+      {
+        "close": 8.289,
+        "volume": 348222940.0,
+        "amount": 0.0
+      },
+      {
+        "close": 8.085,
+        "volume": 480081704.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.954,
+        "volume": 586087445.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.852,
+        "volume": 562939176.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.897,
+        "volume": 420538823.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.707,
+        "volume": 541795683.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.612,
+        "volume": 553294363.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.282,
+        "volume": 1042697053.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.396,
+        "volume": 642333777.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.391,
+        "volume": 572277149.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.169,
+        "volume": 528080093.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.27,
+        "volume": 673264910.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.441,
+        "volume": 796659655.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.442,
+        "volume": 550750705.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.411,
+        "volume": 604130468.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.348,
+        "volume": 530701913.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.499,
+        "volume": 671790902.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.428,
+        "volume": 551452106.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.663,
+        "volume": 578602480.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.72,
+        "volume": 580121432.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.655,
+        "volume": 468879123.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.709,
+        "volume": 687441290.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.473,
+        "volume": 647710132.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.574,
+        "volume": 393640976.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.563,
+        "volume": 364231243.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.546,
+        "volume": 413429013.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.557,
+        "volume": 400417117.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.523,
+        "volume": 379080978.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.493,
+        "volume": 328777980.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.38,
+        "volume": 445715903.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.375,
+        "volume": 381304400.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.471,
+        "volume": 461344083.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.407,
+        "volume": 183523600.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.372,
+        "volume": 348518000.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.386,
+        "volume": 356437370.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.277,
+        "volume": 389617401.0,
+        "amount": 0.0
+      },
+      {
+        "close": 7.297,
+        "volume": 545408599.0,
         "amount": 0.0
       }
     ],
     "563020.XSHG": [
-      {
-        "close": 1.213,
-        "volume": 281660848.0,
-        "amount": 0.0
-      },
       {
         "close": 1.224,
         "volume": 599384800.0,
@@ -4993,14 +5896,14 @@
         "close": 1.236,
         "volume": 287597021.0,
         "amount": 0.0
+      },
+      {
+        "close": 1.227,
+        "volume": 505889758.0,
+        "amount": 0.0
       }
     ],
     "520810.XSHG": [
-      {
-        "close": 0.98,
-        "volume": 2877200.0,
-        "amount": 0.0
-      },
       {
         "close": 1.004,
         "volume": 4636900.0,
@@ -5220,14 +6123,14 @@
         "close": 0.998,
         "volume": 5080200.0,
         "amount": 0.0
+      },
+      {
+        "close": 1.002,
+        "volume": 4491400.0,
+        "amount": 0.0
       }
     ],
     "511880.XSHG": [
-      {
-        "close": 100.922,
-        "volume": 257753948.0,
-        "amount": 0.0
-      },
       {
         "close": 100.95,
         "volume": 360370381.0,
@@ -5446,6 +6349,11 @@
       {
         "close": 100.045,
         "volume": 161427990.0,
+        "amount": 0.0
+      },
+      {
+        "close": 100.056,
+        "volume": 275065949.0,
         "amount": 0.0
       }
     ]

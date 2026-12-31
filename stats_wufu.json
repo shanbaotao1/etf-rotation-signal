@@ -4264,16 +4264,77 @@
    "equity_prev": 31793.83,
    "ret": 0.006380797783720915,
    "cumret": -0.360066
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 31660.56,
+   "regime": "normal",
+   "defensive": false,
+   "buy": [
+    {
+     "code": "159323.XSHE",
+     "name": "港股汽车",
+     "shares": 17200,
+     "price": 0.817,
+     "amount": 14067.16
+    },
+    {
+     "code": "562500.XSHG",
+     "name": "机器人ETF华夏",
+     "shares": 10800,
+     "price": 0.9,
+     "amount": 9730.21
+    }
+   ],
+   "sell": [
+    {
+     "code": "513100.XSHG",
+     "name": "纳指ETF国泰",
+     "shares": 7200,
+     "price": 2.181,
+     "amount": 15686.71
+    },
+    {
+     "code": "510880.XSHG",
+     "name": "红利ETF华泰柏瑞",
+     "shares": 2300,
+     "price": 3.519,
+     "amount": 8085.2
+    }
+   ],
+   "hold": [
+    {
+     "code": "510880.XSHG",
+     "name": "红利ETF华泰柏瑞",
+     "shares": 2200,
+     "price": 3.519
+    },
+    {
+     "code": "159323.XSHE",
+     "name": "港股汽车",
+     "shares": 17200,
+     "price": 0.817
+    },
+    {
+     "code": "562500.XSHG",
+     "name": "机器人ETF华夏",
+     "shares": 10800,
+     "price": 0.9
+    }
+   ],
+   "equity_prev": 31996.7,
+   "ret": -0.01050545837539496,
+   "cumret": -0.3667888
   }
  ],
  "summary": {
-  "total_ret": -0.360066,
-  "equity": 31996.7,
+  "total_ret": -0.3667888,
+  "equity": 31660.56,
   "max_dd": -0.6776183449898576,
-  "sharpe": 0.07839525732920727,
-  "win_rate": 0.36936936936936937,
-  "cagr": -0.641107470400037,
-  "days": 111,
-  "trades": 206
+  "sharpe": 0.06398192770474731,
+  "win_rate": 0.36607142857142855,
+  "cagr": -0.6473996686089878,
+  "days": 112,
+  "trades": 210
  }
 }
